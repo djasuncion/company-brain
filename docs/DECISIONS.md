@@ -18,3 +18,4 @@ One line each, newest last: `YYYY-MM-DD: decision. Why.`
 2026-11-29: added @base-ui/react, class-variance-authority and cn. They are what shadcn/ui components import.
 2026-11-29: demo review fixes. A rule can cite several SOP sections, so each gets an editable draft, and the template changes only the disputed one. An approval stays live until a newer draft is approved.
 2026-11-29: mistake: a `git add -A` on the pipeline branch committed src/site/generated/replay.json (demo data built from the dev tuning run and invented dev data, nothing from the holdout), and pull request 3 published it. It is now untracked and ignored. It stays in history.
+2026-11-29: published dev run recorded from commit fc2ad53 with claude-opus-5-5: 15 of 15 found, 0 false alarms. This is the freeze: no change to prompts/, src/pipeline/, src/shared/ or package-lock.json after it.

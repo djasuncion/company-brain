@@ -1,0 +1,1214 @@
+{
+ "manifest": {
+  "set": "dev",
+  "date": "2026-11-29T08:24:18.040Z",
+  "commit": "fc2ad53494c03b306ab072a477500aabedf466fb",
+  "model": "claude-opus-5-5",
+  "claudeCode": "2.1.332 (Claude Code)",
+  "calls": 4,
+  "hashes": {
+   "prompts": "f58e758a412f119c88b12b4b4b08b3313e8e07f98531e9e5ac0773552d660e9e",
+   "pipeline": "53636ca4a772aeccf5d8434042fc1623b06c5de6f7e517764a3a7aa3229a3720",
+   "inputs": "789540bcffd7268f54d4ee8091b53cf6d6e8206311993df979596aa3110d4fd0"
+  }
+ },
+ "statements": [
+  {
+   "id": "st-001",
+   "source": "sop-1:S1",
+   "topic": "Recording a request",
+   "claim": "A support agent records each refund request in the order system on the day the customer makes contact.",
+   "quote": "A support agent records each refund request in the order system on the day the customer makes contact."
+  },
+  {
+   "id": "st-002",
+   "source": "sop-1:S2",
+   "topic": "Refund window",
+   "claim": "Customers may request a refund up to 30 days after delivery.",
+   "quote": "Customers may request a refund up to 30 days after delivery."
+  },
+  {
+   "id": "st-003",
+   "source": "sop-1:S2",
+   "topic": "Refund window",
+   "claim": "Requests made after the 30-day window are declined.",
+   "quote": "Later requests are declined."
+  },
+  {
+   "id": "st-004",
+   "source": "sop-1:S3",
+   "topic": "Refund reason",
+   "claim": "The agent must record a reason for every refund.",
+   "quote": "The agent must record a reason for every refund."
+  },
+  {
+   "id": "st-005",
+   "source": "sop-1:S4",
+   "topic": "Damage photos",
+   "claim": "For damaged items, the agent saves the link to the customer's photo in the photo_url field of the refund record.",
+   "quote": "For damaged items, the agent saves the link to the customer's photo in the photo_url field of the refund record."
+  },
+  {
+   "id": "st-006",
+   "source": "sop-1:S5",
+   "topic": "Clearance items",
+   "claim": "Clearance items are not refundable.",
+   "quote": "Clearance items are not refundable"
+  },
+  {
+   "id": "st-007",
+   "source": "sop-1:S5",
+   "topic": "Clearance items",
+   "claim": "Clearance items are refundable if they arrive damaged.",
+   "quote": "Clearance items are not refundable, unless they arrive damaged."
+  },
+  {
+   "id": "st-008",
+   "source": "sop-1:S6",
+   "topic": "Customer communication",
+   "claim": "Agents thank the customer.",
+   "quote": "Agents thank the customer"
+  },
+  {
+   "id": "st-009",
+   "source": "sop-1:S6",
+   "topic": "Customer communication",
+   "claim": "Agents confirm with the customer what was ordered.",
+   "quote": "Agents thank the customer, confirm what was ordered"
+  },
+  {
+   "id": "st-010",
+   "source": "sop-1:S6",
+   "topic": "Customer communication",
+   "claim": "Agents explain the next step to the customer in plain language.",
+   "quote": "Agents thank the customer, confirm what was ordered and explain the next step in plain language."
+  },
+  {
+   "id": "st-011",
+   "source": "sop-2:S1",
+   "topic": "Approval limit",
+   "claim": "Refunds over $100 need approval by the Operations manager before any money is returned.",
+   "quote": "Refunds over $100 need approval by the Operations manager before any money is returned."
+  },
+  {
+   "id": "st-012",
+   "source": "sop-2:S2",
+   "topic": "Smaller refund approval",
+   "claim": "Refunds of $100 or less may be approved by the Support lead.",
+   "quote": "Refunds of $100 or less may be approved by the Support lead."
+  },
+  {
+   "id": "st-013",
+   "source": "sop-2:S3",
+   "topic": "Checks before approving",
+   "claim": "The approver reads the order notes and the recorded reason before deciding.",
+   "quote": "The approver reads the order notes and the recorded reason before deciding."
+  },
+  {
+   "id": "st-014",
+   "source": "sop-2:S4",
+   "topic": "Disputed requests",
+   "claim": "When a customer disputes a decision, the agent sets the refund status to Escalated.",
+   "quote": "When a customer disputes a decision, the agent sets the refund status to Escalated."
+  },
+  {
+   "id": "st-015",
+   "source": "sop-2:S5",
+   "topic": "Declined requests",
+   "claim": "Declined requests stay in the system.",
+   "quote": "Declined requests stay in the system."
+  },
+  {
+   "id": "st-016",
+   "source": "sop-2:S5",
+   "topic": "Declined requests",
+   "claim": "The agent tells the customer why a request was declined.",
+   "quote": "The agent tells the customer why."
+  },
+  {
+   "id": "st-017",
+   "source": "sop-3:S1",
+   "topic": "Return inspection",
+   "claim": "An item that is sent back is inspected before the refund is completed.",
+   "quote": "When an item is sent back, it is inspected before the refund is completed."
+  },
+  {
+   "id": "st-018",
+   "source": "sop-3:S2",
+   "topic": "Item condition",
+   "claim": "The person inspecting the item records its condition in the item_condition field of the refund record.",
+   "quote": "The person inspecting the item records its condition in the item_condition field of the refund record."
+  },
+  {
+   "id": "st-019",
+   "source": "sop-3:S3",
+   "topic": "Payment method",
+   "claim": "Refunds go back to the customer's original payment method.",
+   "quote": "Refunds go back to the customer's original payment method."
+  },
+  {
+   "id": "st-020",
+   "source": "sop-3:S4",
+   "topic": "Completion time limit",
+   "claim": "Refunds are completed within 7 days of the request.",
+   "quote": "Refunds are completed within 7 days of the request."
+  },
+  {
+   "id": "st-021",
+   "source": "sop-3:S5",
+   "topic": "Who pays refunds",
+   "claim": "Only a Finance clerk completes a refund.",
+   "quote": "Only a Finance clerk completes a refund."
+  },
+  {
+   "id": "st-022",
+   "source": "sop-3:S6",
+   "topic": "Returned packaging",
+   "claim": "Returned packaging is recycled where possible.",
+   "quote": "Returned packaging is recycled where possible."
+  },
+  {
+   "id": "st-023",
+   "source": "int-1:L2",
+   "topic": "Recording a request",
+   "claim": "The support agent looks up the order and logs the refund on the same day the customer writes or calls.",
+   "quote": "Someone writes or calls, I look up the order and I log the refund that same day."
+  },
+  {
+   "id": "st-024",
+   "source": "int-1:L2",
+   "topic": "Refund reason",
+   "claim": "The support agent always records the reason.",
+   "quote": "I always put the reason in."
+  },
+  {
+   "id": "st-025",
+   "source": "int-1:L4",
+   "topic": "Approval limit",
+   "claim": "Support agents ask the operations manager for approval only when a refund is above $250.",
+   "quote": "We only ask the operations manager when it's above $250."
+  },
+  {
+   "id": "st-026",
+   "source": "int-1:L4",
+   "topic": "Smaller refund approval",
+   "claim": "The support lead signs off any refund below $250.",
+   "quote": "Anything below that, my lead signs it off and we move on."
+  },
+  {
+   "id": "st-027",
+   "source": "int-1:L6",
+   "topic": "Refund window",
+   "claim": "For regular customers, agents accept refund requests up to 45 days after delivery.",
+   "quote": "For regular customers we go up to 45 days after delivery."
+  },
+  {
+   "id": "st-028",
+   "source": "int-1:L6",
+   "topic": "Refund window",
+   "claim": "Agents have never been told off for accepting requests up to 45 days from regular customers.",
+   "quote": "Nobody has ever told us off for it."
+  },
+  {
+   "id": "st-029",
+   "source": "int-1:L8",
+   "topic": "Clearance items",
+   "claim": "Clearance items are not taken back, except when they arrive broken.",
+   "quote": "Those don't come back, except when they turn up broken."
+  },
+  {
+   "id": "st-030",
+   "source": "int-1:L8",
+   "topic": "Clearance items",
+   "claim": "Clearance items that arrive broken are refunded like any other item.",
+   "quote": "Then we refund like anything else."
+  },
+  {
+   "id": "st-031",
+   "source": "int-1:L10",
+   "topic": "Return inspection",
+   "claim": "The warehouse looks at returned items.",
+   "quote": "The warehouse does."
+  },
+  {
+   "id": "st-032",
+   "source": "int-1:L10",
+   "topic": "Return inspection",
+   "claim": "The warehouse opens the box and tells support whether the item is fine.",
+   "quote": "They open the box and tell us whether it is fine."
+  },
+  {
+   "id": "st-033",
+   "source": "int-2:L2",
+   "topic": "Payment method",
+   "claim": "Refunds are mostly given as store credit, whatever the customer paid with.",
+   "quote": "Mostly store credit, whatever the customer paid with."
+  },
+  {
+   "id": "st-034",
+   "source": "int-2:L2",
+   "topic": "Payment method",
+   "claim": "Store credit is used because it is quicker and customers usually accept it.",
+   "quote": "It's quicker and people usually take it."
+  },
+  {
+   "id": "st-035",
+   "source": "int-2:L4",
+   "topic": "Refund without return",
+   "claim": "If an item cost under $20, agents tell the customer to keep it and refund them.",
+   "quote": "if it cost under $20 we just tell them to keep it and refund them."
+  },
+  {
+   "id": "st-036",
+   "source": "int-2:L4",
+   "topic": "Refund without return",
+   "claim": "The agent does not think the under-$20 practice is written anywhere; staff just know it.",
+   "quote": "I don't think that's written anywhere, we all just know it."
+  },
+  {
+   "id": "st-037",
+   "source": "int-2:L6",
+   "topic": "Disputed requests",
+   "claim": "The system does not let the agent select the escalated status for a disputed decision.",
+   "quote": "I'd like to mark it as escalated, but the system doesn't let you pick that."
+  },
+  {
+   "id": "st-038",
+   "source": "int-2:L6",
+   "topic": "Disputed requests",
+   "claim": "For a disputed decision, the agent leaves the status on Requested.",
+   "quote": "I leave it on Requested"
+  },
+  {
+   "id": "st-039",
+   "source": "int-2:L6",
+   "topic": "Disputed requests",
+   "claim": "For a disputed decision, the agent messages the support lead.",
+   "quote": "I leave it on Requested and message my lead."
+  },
+  {
+   "id": "st-040",
+   "source": "int-2:L8",
+   "topic": "Damage photos",
+   "claim": "Damage photos stay in the email thread.",
+   "quote": "They stay in the email thread."
+  },
+  {
+   "id": "st-041",
+   "source": "int-2:L8",
+   "topic": "Damage photos",
+   "claim": "There is nowhere on the refund record to put damage photos.",
+   "quote": "There's nowhere on the refund to put them."
+  },
+  {
+   "id": "st-042",
+   "source": "int-2:L10",
+   "topic": "Approval limit",
+   "claim": "The agent goes to the operations manager when a refund is more than $250.",
+   "quote": "When a refund is more than $250."
+  },
+  {
+   "id": "st-043",
+   "source": "int-2:L10",
+   "topic": "Approval limit",
+   "claim": "The agent was trained to go to the operations manager for refunds of more than $250.",
+   "quote": "When a refund is more than $250. That is how I was trained."
+  },
+  {
+   "id": "st-044",
+   "source": "int-3:L2",
+   "topic": "Approval limit",
+   "claim": "Every refund over $100 comes to the Operations manager before it is paid.",
+   "quote": "Every refund over $100 comes to me before we pay it."
+  },
+  {
+   "id": "st-045",
+   "source": "int-3:L4",
+   "topic": "Smaller refund approval",
+   "claim": "A refund of exactly $100 stays with the support lead.",
+   "quote": "That one stays with the support lead."
+  },
+  {
+   "id": "st-046",
+   "source": "int-3:L4",
+   "topic": "Approval limit",
+   "claim": "Only refunds over $100 need the Operations manager.",
+   "quote": "It's only over a hundred that needs me."
+  },
+  {
+   "id": "st-047",
+   "source": "int-3:L6",
+   "topic": "Checks before approving",
+   "claim": "The Operations manager looks at the order notes and the reason the agent gave before approving.",
+   "quote": "The notes on the order and the reason the agent gave."
+  },
+  {
+   "id": "st-048",
+   "source": "int-3:L8",
+   "topic": "Completion time limit",
+   "claim": "A refund should be finished within a week of the customer's request.",
+   "quote": "A week from when they ask."
+  },
+  {
+   "id": "st-049",
+   "source": "int-3:L8",
+   "topic": "Completion time limit",
+   "claim": "The one-week completion time is what the company promises.",
+   "quote": "A week from when they ask. That's what we promise."
+  },
+  {
+   "id": "st-050",
+   "source": "int-3:L10",
+   "topic": "Return inspection",
+   "claim": "The Operations manager assumed somebody was in charge of inspecting returns.",
+   "quote": "I assumed somebody had it."
+  },
+  {
+   "id": "st-051",
+   "source": "int-3:L10",
+   "topic": "Return inspection",
+   "claim": "The Operations manager cannot name one role that answers for inspecting returns.",
+   "quote": "I couldn't give you one role that answers for it."
+  },
+  {
+   "id": "st-052",
+   "source": "int-3:L12",
+   "topic": "Refund reporting",
+   "claim": "The Operations manager would like a one-page monthly report of how many refunds were done.",
+   "quote": "I would like one page a month that tells me how many refunds we did."
+  },
+  {
+   "id": "st-053",
+   "source": "int-4:L2",
+   "topic": "Who pays refunds",
+   "claim": "The Finance clerk does the actual refund payout.",
+   "quote": "I do the actual payout."
+  },
+  {
+   "id": "st-054",
+   "source": "int-4:L2",
+   "topic": "Who pays refunds",
+   "claim": "Nobody outside finance makes the refund payout.",
+   "quote": "Nobody else presses that button, it's only finance."
+  },
+  {
+   "id": "st-055",
+   "source": "int-4:L4",
+   "topic": "Checks before payout",
+   "claim": "The Finance clerk needs an approval on the record before paying.",
+   "quote": "An approval on the record"
+  },
+  {
+   "id": "st-056",
+   "source": "int-4:L4",
+   "topic": "Return inspection",
+   "claim": "The Finance clerk needs a sent-back item to have been looked at before paying.",
+   "quote": "if something was sent back, that it has been looked at first."
+  },
+  {
+   "id": "st-057",
+   "source": "int-4:L6",
+   "topic": "Chargebacks",
+   "claim": "The Finance clerk answers chargebacks opened by the bank from their own notes.",
+   "quote": "When the bank opens a chargeback I answer it from my own notes."
+  },
+  {
+   "id": "st-058",
+   "source": "int-4:L6",
+   "topic": "Chargebacks",
+   "claim": "There is no procedure for chargebacks; the Finance clerk worked it out themselves.",
+   "quote": "There's no procedure, I worked it out myself."
+  },
+  {
+   "id": "st-059",
+   "source": "int-4:L8",
+   "topic": "Declined requests",
+   "claim": "The Finance clerk never sees money for declined requests.",
+   "quote": "I never see money for those."
+  },
+  {
+   "id": "st-060",
+   "source": "int-4:L8",
+   "topic": "Declined requests",
+   "claim": "Declined requests stay in the system as declined.",
+   "quote": "They stay in the system as declined."
+  },
+  {
+   "id": "st-061",
+   "source": "int-5:L2",
+   "topic": "Receiving returns",
+   "claim": "The warehouse puts an arriving return on the returns shelf and scans it in.",
+   "quote": "We put it on the returns shelf and scan it in."
+  },
+  {
+   "id": "st-062",
+   "source": "int-5:L2",
+   "topic": "Return inspection",
+   "claim": "The warehouse does not open or inspect returned items.",
+   "quote": "We don't open or inspect anything"
+  },
+  {
+   "id": "st-063",
+   "source": "int-5:L2",
+   "topic": "Return inspection",
+   "claim": "Support decides from the photos.",
+   "quote": "support decides from the photos."
+  },
+  {
+   "id": "st-064",
+   "source": "int-5:L4",
+   "topic": "Item condition",
+   "claim": "The warehouse does not note an item's condition anywhere on the refund.",
+   "quote": "Nowhere on the refund."
+  },
+  {
+   "id": "st-065",
+   "source": "int-5:L4",
+   "topic": "Item condition",
+   "claim": "The warehouse associate writes the condition on a paper tag if the item is obviously smashed.",
+   "quote": "I write it on a paper tag if it's obviously smashed"
+  },
+  {
+   "id": "st-066",
+   "source": "int-5:L4",
+   "topic": "Item condition",
+   "claim": "There is no box for condition on the refund.",
+   "quote": "there's no box for condition."
+  },
+  {
+   "id": "st-067",
+   "source": "int-5:L6",
+   "topic": "Returned packaging",
+   "claim": "Return boxes are flattened and recycled if they are in decent shape.",
+   "quote": "Boxes get flattened and recycled if they're in decent shape."
+  },
+  {
+   "id": "st-068",
+   "source": "int-5:L8",
+   "topic": "Return volume",
+   "claim": "The warehouse gets four or five returns on a normal day, and more after a sale.",
+   "quote": "Four or five, more after a sale."
+  }
+ ],
+ "notCheckable": [
+  "st-003",
+  "st-006",
+  "st-007",
+  "st-008",
+  "st-009",
+  "st-010",
+  "st-012",
+  "st-013",
+  "st-015",
+  "st-016",
+  "st-022",
+  "st-026",
+  "st-028",
+  "st-029",
+  "st-030",
+  "st-031",
+  "st-032",
+  "st-034",
+  "st-035",
+  "st-036",
+  "st-038",
+  "st-039",
+  "st-040",
+  "st-045",
+  "st-047",
+  "st-050",
+  "st-051",
+  "st-052",
+  "st-057",
+  "st-058",
+  "st-059",
+  "st-061",
+  "st-062",
+  "st-063",
+  "st-064",
+  "st-065",
+  "st-067",
+  "st-068"
+ ],
+ "checks": [
+  {
+   "id": "check:allowed_role:requested_by_role,Support agent",
+   "name": "allowed_role",
+   "params": [
+    "requested_by_role",
+    "Support agent"
+   ],
+   "total": 210,
+   "violations": 0,
+   "missing": 0,
+   "recordIds": [],
+   "statements": [
+    "st-001",
+    "st-023"
+   ]
+  },
+  {
+   "id": "check:refund_window:30",
+   "name": "refund_window",
+   "params": [
+    "30"
+   ],
+   "total": 210,
+   "violations": 12,
+   "missing": 0,
+   "recordIds": [
+    "refunds:R-0040",
+    "refunds:R-0041",
+    "refunds:R-0042",
+    "refunds:R-0043",
+    "refunds:R-0044",
+    "refunds:R-0045",
+    "refunds:R-0046",
+    "refunds:R-0047",
+    "refunds:R-0048",
+    "refunds:R-0049",
+    "refunds:R-0050",
+    "refunds:R-0051"
+   ],
+   "statements": [
+    "st-002"
+   ]
+  },
+  {
+   "id": "check:required_field:reason",
+   "name": "required_field",
+   "params": [
+    "reason"
+   ],
+   "total": 210,
+   "violations": 0,
+   "missing": 0,
+   "recordIds": [],
+   "statements": [
+    "st-004",
+    "st-024"
+   ]
+  },
+  {
+   "id": "check:field_exists:photo_url",
+   "name": "field_exists",
+   "params": [
+    "photo_url"
+   ],
+   "total": 17,
+   "violations": 1,
+   "missing": 0,
+   "recordIds": [],
+   "statements": [
+    "st-005",
+    "st-041"
+   ]
+  },
+  {
+   "id": "check:approval_limit:10000,Operations manager",
+   "name": "approval_limit",
+   "params": [
+    "10000",
+    "Operations manager"
+   ],
+   "total": 210,
+   "violations": 18,
+   "missing": 0,
+   "recordIds": [
+    "refunds:R-0010",
+    "refunds:R-0011",
+    "refunds:R-0012",
+    "refunds:R-0013",
+    "refunds:R-0014",
+    "refunds:R-0015",
+    "refunds:R-0016",
+    "refunds:R-0017",
+    "refunds:R-0018",
+    "refunds:R-0019",
+    "refunds:R-0020",
+    "refunds:R-0021",
+    "refunds:R-0022",
+    "refunds:R-0023",
+    "refunds:R-0024",
+    "refunds:R-0025",
+    "refunds:R-0026",
+    "refunds:R-0027"
+   ],
+   "statements": [
+    "st-011",
+    "st-044"
+   ]
+  },
+  {
+   "id": "check:step_order:approved_at,completed_at",
+   "name": "step_order",
+   "params": [
+    "approved_at",
+    "completed_at"
+   ],
+   "total": 210,
+   "violations": 0,
+   "missing": 12,
+   "recordIds": [],
+   "statements": [
+    "st-011",
+    "st-044",
+    "st-055"
+   ]
+  },
+  {
+   "id": "check:status_supported:Escalated",
+   "name": "status_supported",
+   "params": [
+    "Escalated"
+   ],
+   "total": 5,
+   "violations": 1,
+   "missing": 0,
+   "recordIds": [],
+   "statements": [
+    "st-014",
+    "st-037"
+   ]
+  },
+  {
+   "id": "check:step_order:inspected_at,completed_at",
+   "name": "step_order",
+   "params": [
+    "inspected_at",
+    "completed_at"
+   ],
+   "total": 210,
+   "violations": 0,
+   "missing": 30,
+   "recordIds": [],
+   "statements": [
+    "st-017",
+    "st-056"
+   ]
+  },
+  {
+   "id": "check:field_exists:item_condition",
+   "name": "field_exists",
+   "params": [
+    "item_condition"
+   ],
+   "total": 17,
+   "violations": 1,
+   "missing": 0,
+   "recordIds": [],
+   "statements": [
+    "st-018",
+    "st-066"
+   ]
+  },
+  {
+   "id": "check:method_match:",
+   "name": "method_match",
+   "params": [],
+   "total": 210,
+   "violations": 31,
+   "missing": 12,
+   "recordIds": [
+    "refunds:R-0060",
+    "refunds:R-0061",
+    "refunds:R-0062",
+    "refunds:R-0063",
+    "refunds:R-0064",
+    "refunds:R-0065",
+    "refunds:R-0066",
+    "refunds:R-0067",
+    "refunds:R-0068",
+    "refunds:R-0069",
+    "refunds:R-0070",
+    "refunds:R-0071",
+    "refunds:R-0072",
+    "refunds:R-0073",
+    "refunds:R-0074",
+    "refunds:R-0075",
+    "refunds:R-0076",
+    "refunds:R-0077",
+    "refunds:R-0078",
+    "refunds:R-0079",
+    "refunds:R-0080",
+    "refunds:R-0081",
+    "refunds:R-0082",
+    "refunds:R-0083",
+    "refunds:R-0084",
+    "refunds:R-0085",
+    "refunds:R-0086",
+    "refunds:R-0087",
+    "refunds:R-0088",
+    "refunds:R-0089",
+    "refunds:R-0090"
+   ],
+   "statements": [
+    "st-019",
+    "st-033"
+   ]
+  },
+  {
+   "id": "check:processing_time:7",
+   "name": "processing_time",
+   "params": [
+    "7"
+   ],
+   "total": 210,
+   "violations": 19,
+   "missing": 12,
+   "recordIds": [
+    "refunds:R-0100",
+    "refunds:R-0101",
+    "refunds:R-0102",
+    "refunds:R-0103",
+    "refunds:R-0104",
+    "refunds:R-0105",
+    "refunds:R-0106",
+    "refunds:R-0107",
+    "refunds:R-0108",
+    "refunds:R-0109",
+    "refunds:R-0110",
+    "refunds:R-0111",
+    "refunds:R-0112",
+    "refunds:R-0113",
+    "refunds:R-0114",
+    "refunds:R-0115",
+    "refunds:R-0116",
+    "refunds:R-0117",
+    "refunds:R-0118"
+   ],
+   "statements": [
+    "st-020",
+    "st-048",
+    "st-049"
+   ]
+  },
+  {
+   "id": "check:allowed_role:completed_by_role,Finance clerk",
+   "name": "allowed_role",
+   "params": [
+    "completed_by_role",
+    "Finance clerk"
+   ],
+   "total": 210,
+   "violations": 0,
+   "missing": 12,
+   "recordIds": [],
+   "statements": [
+    "st-021",
+    "st-053",
+    "st-054"
+   ]
+  },
+  {
+   "id": "check:approval_limit:25000,Operations manager",
+   "name": "approval_limit",
+   "params": [
+    "25000",
+    "Operations manager"
+   ],
+   "total": 210,
+   "violations": 0,
+   "missing": 0,
+   "recordIds": [],
+   "statements": [
+    "st-025",
+    "st-042",
+    "st-043"
+   ]
+  },
+  {
+   "id": "check:refund_window:45",
+   "name": "refund_window",
+   "params": [
+    "45"
+   ],
+   "total": 210,
+   "violations": 0,
+   "missing": 0,
+   "recordIds": [],
+   "statements": [
+    "st-027"
+   ]
+  },
+  {
+   "id": "check:status_supported:Declined",
+   "name": "status_supported",
+   "params": [
+    "Declined"
+   ],
+   "total": 5,
+   "violations": 0,
+   "missing": 0,
+   "recordIds": [],
+   "statements": [
+    "st-060"
+   ]
+  }
+ ],
+ "gaps": [
+  {
+   "id": "gap-01",
+   "type": "sop_vs_people",
+   "rule": "Approval limit",
+   "summary": "The SOP requires Operations manager approval for refunds over $100 and lets the Support lead approve refunds of $100 or less. Support agents say they go to the Operations manager only above $250, and one says the Support lead signs off anything below that.",
+   "statements": [
+    "st-011",
+    "st-012",
+    "st-025",
+    "st-026",
+    "st-042",
+    "st-043"
+   ],
+   "checks": [],
+   "meta": [],
+   "neededStatus": null,
+   "evidence": [
+    "int-1:L4",
+    "int-2:L10",
+    "sop-2:S1",
+    "sop-2:S2"
+   ]
+  },
+  {
+   "id": "gap-02",
+   "type": "sop_vs_records",
+   "rule": "Approval limit",
+   "summary": "The SOP requires Operations manager approval for refunds over $100. The records show 18 of 210 refunds that break this rule.",
+   "statements": [
+    "st-011"
+   ],
+   "checks": [
+    "check:approval_limit:10000,operations manager"
+   ],
+   "meta": [],
+   "neededStatus": null,
+   "evidence": [
+    "check:approval_limit:10000,operations manager",
+    "sop-2:S1"
+   ]
+  },
+  {
+   "id": "gap-03",
+   "type": "people_vs_people",
+   "rule": "Approval limit",
+   "summary": "The Operations manager says every refund over $100 comes to them before it is paid. Support agents say they ask the Operations manager only when a refund is above $250.",
+   "statements": [
+    "st-025",
+    "st-026",
+    "st-042",
+    "st-043",
+    "st-044",
+    "st-046"
+   ],
+   "checks": [],
+   "meta": [],
+   "neededStatus": null,
+   "evidence": [
+    "int-1:L4",
+    "int-2:L10",
+    "int-3:L2",
+    "int-3:L4"
+   ]
+  },
+  {
+   "id": "gap-04",
+   "type": "sop_vs_people",
+   "rule": "Refund window",
+   "summary": "The SOP allows refund requests up to 30 days after delivery and says later requests are declined. A Support agent says they accept requests from regular customers up to 45 days after delivery.",
+   "statements": [
+    "st-002",
+    "st-003",
+    "st-027"
+   ],
+   "checks": [],
+   "meta": [],
+   "neededStatus": null,
+   "evidence": [
+    "int-1:L6",
+    "sop-1:S2"
+   ]
+  },
+  {
+   "id": "gap-05",
+   "type": "sop_vs_records",
+   "rule": "Refund window",
+   "summary": "The SOP allows refund requests up to 30 days after delivery. The records show 12 of 210 refunds that break this limit.",
+   "statements": [
+    "st-002"
+   ],
+   "checks": [
+    "check:refund_window:30"
+   ],
+   "meta": [],
+   "neededStatus": null,
+   "evidence": [
+    "check:refund_window:30",
+    "sop-1:S2"
+   ]
+  },
+  {
+   "id": "gap-06",
+   "type": "sop_vs_people",
+   "rule": "Payment method",
+   "summary": "The SOP says refunds go back to the customer's original payment method. A Support agent says refunds are mostly given as store credit, whatever the customer paid with.",
+   "statements": [
+    "st-019",
+    "st-033"
+   ],
+   "checks": [],
+   "meta": [],
+   "neededStatus": null,
+   "evidence": [
+    "int-2:L2",
+    "sop-3:S3"
+   ]
+  },
+  {
+   "id": "gap-07",
+   "type": "sop_vs_records",
+   "rule": "Payment method",
+   "summary": "The SOP says refunds go back to the customer's original payment method. The records show 31 of 210 refunds that do not match, and 12 could not be checked.",
+   "statements": [
+    "st-019"
+   ],
+   "checks": [
+    "check:method_match:"
+   ],
+   "meta": [],
+   "neededStatus": null,
+   "evidence": [
+    "check:method_match:",
+    "sop-3:S3"
+   ]
+  },
+  {
+   "id": "gap-08",
+   "type": "sop_vs_records",
+   "rule": "Completion time limit",
+   "summary": "The SOP says refunds are completed within 7 days of the request. The records show 19 of 210 refunds that took longer, and 12 could not be checked.",
+   "statements": [
+    "st-020"
+   ],
+   "checks": [
+    "check:processing_time:7"
+   ],
+   "meta": [],
+   "neededStatus": null,
+   "evidence": [
+    "check:processing_time:7",
+    "sop-3:S4"
+   ]
+  },
+  {
+   "id": "gap-09",
+   "type": "no_owner",
+   "rule": "Return inspection",
+   "summary": "The SOP requires returned items to be inspected before the refund is completed, but the inspection step has no owner. The Operations manager assumed somebody had it and cannot name a role that answers for it.",
+   "statements": [
+    "st-017",
+    "st-050",
+    "st-051"
+   ],
+   "checks": [],
+   "meta": [
+    "meta:owner:inspection"
+   ],
+   "neededStatus": null,
+   "evidence": [
+    "int-3:L10",
+    "meta:owner:inspection",
+    "sop-3:S1"
+   ]
+  },
+  {
+   "id": "gap-10",
+   "type": "people_vs_people",
+   "rule": "Return inspection",
+   "summary": "A Support agent says the warehouse opens returned items and tells support whether they are fine. The Warehouse associate says the warehouse does not open or inspect anything and that support decides from the photos.",
+   "statements": [
+    "st-031",
+    "st-032",
+    "st-062",
+    "st-063"
+   ],
+   "checks": [],
+   "meta": [],
+   "neededStatus": null,
+   "evidence": [
+    "int-1:L10",
+    "int-5:L2"
+   ]
+  },
+  {
+   "id": "gap-11",
+   "type": "data_not_recorded",
+   "rule": "Damage photos",
+   "summary": "The SOP says the photo link for damaged items is saved in the photo_url field, but the refund record has no such field. A Support agent says the photos stay in the email thread because there is nowhere on the refund to put them.",
+   "statements": [
+    "st-005",
+    "st-040",
+    "st-041"
+   ],
+   "checks": [
+    "check:field_exists:photo_url"
+   ],
+   "meta": [
+    "meta:column:photo_url"
+   ],
+   "neededStatus": null,
+   "evidence": [
+    "check:field_exists:photo_url",
+    "int-2:L8",
+    "meta:column:photo_url",
+    "sop-1:S4"
+   ]
+  },
+  {
+   "id": "gap-12",
+   "type": "data_not_recorded",
+   "rule": "Item condition",
+   "summary": "The SOP says the item's condition is recorded in the item_condition field, but the refund record has no such field. The Warehouse associate says there is no box for condition and writes it on a paper tag only if the item is obviously smashed.",
+   "statements": [
+    "st-018",
+    "st-064",
+    "st-065",
+    "st-066"
+   ],
+   "checks": [
+    "check:field_exists:item_condition"
+   ],
+   "meta": [
+    "meta:column:item_condition"
+   ],
+   "neededStatus": null,
+   "evidence": [
+    "check:field_exists:item_condition",
+    "int-5:L4",
+    "meta:column:item_condition",
+    "sop-3:S2"
+   ]
+  },
+  {
+   "id": "gap-13",
+   "type": "system_unsupported",
+   "rule": "Disputed requests",
+   "summary": "The SOP says agents set disputed refunds to Escalated, but the system does not have that status. A Support agent says they leave the refund on Requested and message the Support lead instead.",
+   "statements": [
+    "st-014",
+    "st-037",
+    "st-038",
+    "st-039"
+   ],
+   "checks": [
+    "check:status_supported:escalated"
+   ],
+   "meta": [
+    "meta:status"
+   ],
+   "neededStatus": "Escalated",
+   "evidence": [
+    "check:status_supported:escalated",
+    "int-2:L6",
+    "meta:status",
+    "sop-2:S4"
+   ]
+  },
+  {
+   "id": "gap-14",
+   "type": "no_sop",
+   "rule": "Refund without return",
+   "summary": "A Support agent says that for items under $20 they tell the customer to keep the item and refund them. No SOP covers this practice.",
+   "statements": [
+    "st-035",
+    "st-036"
+   ],
+   "checks": [],
+   "meta": [],
+   "neededStatus": null,
+   "evidence": [
+    "int-2:L4"
+   ]
+  },
+  {
+   "id": "gap-15",
+   "type": "no_sop",
+   "rule": "Chargebacks",
+   "summary": "The Finance clerk answers bank chargebacks from their own notes and says they worked out the process themselves. No SOP covers chargebacks.",
+   "statements": [
+    "st-057",
+    "st-058"
+   ],
+   "checks": [],
+   "meta": [],
+   "neededStatus": null,
+   "evidence": [
+    "int-4:L6"
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "role": "Support agent",
+   "questions": [
+    "Walk me through the most recent refund request you handled, from the customer's first contact until you had nothing more to do with it. What did you do, and when?",
+    "What do you write down about a refund request, where do you put it, and at what point do you do so?",
+    "How do you work out whether a request can go ahead, and what do you look at for things like timing, type of item and condition?",
+    "Which decisions about a refund do you make yourself, up to what limit, and who do you go to for the rest?",
+    "What happens when a customer does not agree with the decision, and what do you do from then on?",
+    "Tell me about a request that did not fit the written procedure. What did you do, who did you ask, and what was recorded?"
+   ]
+  },
+  {
+   "role": "Support lead",
+   "questions": [
+    "Describe the last few refund requests that came to you. How did they reach you, and what did you do with each one?",
+    "Which refunds do you decide on, up to what amount, and how is that amount worked out?",
+    "What do you look at before you decide, and what do you do when information is missing or unclear?",
+    "How and where do you record your decision, and who learns about it?",
+    "What happens to refund decisions when you or another approver is unavailable?",
+    "Tell me about a time a request or a disputed decision did not fit the procedure. How was it handled, and who was involved?"
+   ]
+  },
+  {
+   "role": "Operations manager",
+   "questions": [
+    "How do refund requests come to your attention, and what happens from that moment until you are finished with them?",
+    "Which refunds do you decide on, and what determines whether a request comes to you or to someone else?",
+    "What information do you use to reach a decision, and how do you weigh it?",
+    "How and when do you make your decision known, and what is written down about it?",
+    "How are requests handled when you are away or when a decision is urgent?",
+    "Tell me about a refund that the written rules did not cover well, or a decision a customer disputed. What happened, and who had the final say?"
+   ]
+  },
+  {
+   "role": "Warehouse associate",
+   "questions": [
+    "Walk me through what happens to a returned item from the moment it arrives until you are done with it.",
+    "How do you find out which order or refund a returned item belongs to, and what do you do when you cannot tell?",
+    "How do you assess the condition of an item, and what do you do when the condition is hard to judge?",
+    "What do you record about a returned item, where, and when in relation to handling it?",
+    "How do other people learn the result of your work, and what timing do you work to?",
+    "Tell me about a return that did not follow the usual path. What did you do, what did you decide yourself, and who did you ask?"
+   ]
+  },
+  {
+   "role": "Finance clerk",
+   "questions": [
+    "Walk me through the last refund you worked on, from how it reached you until it was finished.",
+    "What do you check before money is returned, and where do you find that information?",
+    "How do you determine when a refund is due, and what happens when it takes longer than expected?",
+    "How do you decide how the money is returned, and what do you do when that way is not possible?",
+    "What do you record when you work on a refund, where, and who uses that record?",
+    "Tell me about a refund where something was missing, unclear or outside the procedure. What did you do, what could you decide yourself, and who did you turn to?"
+   ]
+  }
+ ],
+ "rejected": [
+  {
+   "step": "checks",
+   "item": "approval_limit for st-046",
+   "problem": "parameter is not in the quote"
+  }
+ ]
+}

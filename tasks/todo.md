@@ -85,7 +85,7 @@ Every task also needs: `npm run verify` and `npm run score` pass, the diff is ch
 
 ## Phase 5: Score and ship
 
-- [ ] **18. Tune and save the dev run** (deps: 11, 12, 17, size M)
+- [x] **18. Tune and save the dev run** (deps: 11, 12, 17, size M)
   - Tune prompts on dev only, at most 3 attempts per cause, each attempt and score logged. Save the final run in `runs/dev/`.
   - Verify: `npm run score` meets the dev pass mark and prints every miss and false alarm. If it does not, log it and do not publish a pass.
 - [ ] **19. Freeze** (deps: 18, size S)

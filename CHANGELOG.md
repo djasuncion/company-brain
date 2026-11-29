@@ -15,3 +15,4 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Scorer with hash, quote and count checks.
 - Pipeline: statements, record checks, gaps and interview questions.
 - Demo: gaps, sources, decisions, searchable brain, interview questions and scores.
+- Published dev run: 15 of 15 planted gaps found, 0 false alarms (invented company, tuned on).
