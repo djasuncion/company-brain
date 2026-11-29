@@ -14,3 +14,7 @@ One line each, newest last: `YYYY-MM-DD: decision. Why.`
 2026-11-29: dev tuning run 1 (first prompts, commit of feat/pipeline): 14 of 15 found, 0 false alarms, missed G09 (two staff versions of who inspects, absorbed by the no-owner gap). The prompt for gaps now says both can be reported.
 2026-11-29: dev tuning run 2: 15 of 15 found, 0 false alarms, 0 unverified. Tuning stops here. The dev company was written by the same model that reads it, so this score says little about a real company.
 2026-11-29: after review, `npm run score` rebuilds each saved run from its saved AI replies and fails if anything differs. Any error except an outside one uses up the holdout attempt.
+2026-11-29: the demo branch is feat/demo, built in the holdout author's worktree after switching it to a branch without eval/holdout. Tasks 13 to 17 share one pull request.
+2026-11-29: added @base-ui/react, class-variance-authority and cn. They are what shadcn/ui components import.
+2026-11-29: demo review fixes. A rule can cite several SOP sections, so each gets an editable draft, and the template changes only the disputed one. An approval stays live until a newer draft is approved.
+2026-11-29: mistake: a `git add -A` on the pipeline branch committed src/site/generated/replay.json (demo data built from the dev tuning run and invented dev data, nothing from the holdout), and pull request 3 published it. It is now untracked and ignored. It stays in history.

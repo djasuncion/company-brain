@@ -64,19 +64,19 @@ Every task also needs: `npm run verify` and `npm run score` pass, the diff is ch
 
 ## Phase 4: Demo
 
-- [ ] **13. Site shell and style** (deps: 1, size M)
+- [x] **13. Site shell and style** (deps: 1, size M)
   - Tailwind, shadcn/ui, Audit desk tokens, navigation, labels for demo data and replay, overview gap list from an exported run
   - Verify: browser check at 375 px and desktop, labels present on every route
-- [ ] **14. Gap and source screens** (deps: 8, 13, size M)
+- [x] **14. Gap and source screens** (deps: 8, 13, size M)
   - Versions side by side, citations that open the highlighted section, line or record rows, "not proof" notice
   - Verify: e2e follows every citation of one gap with three versions (criterion 6), then a real browser check
-- [ ] **15. Decision and approval** (deps: 14, size M)
+- [x] **15. Decision and approval** (deps: 14, size M)
   - Choose or write a version, template draft, approve, reset, saved in the browser. Visitor text is shown as text.
   - Verify: tests that deciding alone changes nothing, that blocked storage does not break the page, and that HTML input is not rendered
-- [ ] **16. Brain** (deps: 15, size M)
+- [x] **16. Brain** (deps: 15, size M)
   - Before/after SOP diff and keyword search over approved answers with sources
   - Verify: e2e for decide, approve, diff, search, reset (criterion 7)
-- [ ] **17. Questions screen, score display, accessibility** (deps: 12, 16, size M)
+- [x] **17. Questions screen, score display, accessibility** (deps: 12, 16, size M)
   - Questions by role marked as AI suggestions, scores with misses and false alarms, dev and holdout labeled separately, "not run" when there is none
   - Verify: axe has no serious or critical issues, keyboard-only decision flow works, and no third-party requests are made
 

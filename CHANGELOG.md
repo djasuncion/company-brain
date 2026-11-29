@@ -14,3 +14,4 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Quote and gap validation.
 - Scorer with hash, quote and count checks.
 - Pipeline: statements, record checks, gaps and interview questions.
+- Demo: gaps, sources, decisions, searchable brain, interview questions and scores.

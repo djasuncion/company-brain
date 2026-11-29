@@ -52,7 +52,12 @@ export function parseClaudeReply(stdout: string, model: string): AiReply {
 export function claudeAi(model: string, command: string, timeoutMs = 15 * 60_000, base = tmpdir()): Ai {
   const ask = (text: string): Promise<AiReply> =>
     new Promise((resolve, reject) => {
-      const cwd = mkdtempSync(join(base, 'cb-ai-'))
+      let cwd: string
+      try {
+        cwd = mkdtempSync(join(base, 'cb-ai-'))
+      } catch {
+        return reject(new OutsideError('the temporary folder could not be created'))
+      }
       const env: NodeJS.ProcessEnv = { ...process.env, CLAUDE_CODE_DISABLE_ADVISOR_TOOL: '1' }
       // The subscription login is the only allowed way to run.
       for (const name of Object.keys(env)) if (/^ANTHROPIC_|^CLAUDE_CODE_USE_/.test(name)) delete env[name]

@@ -1,4 +1,5 @@
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync, readFileSync, writeFileSync } from 'node:fs'
+import { isDeepStrictEqual } from 'node:util'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { currentHashes, DATA_DIRS } from '../shared/hash.ts'
@@ -7,6 +8,7 @@ import { loadRecords } from '../shared/records.ts'
 import { runSchema } from '../shared/run.ts'
 import { hasSavedRun, SETS, type SetName } from './status.ts'
 import { PASS, scoreRun } from './score.ts'
+import type { SavedScore } from './replay.ts'
 import { matchesCalls } from './replay-calls.ts'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '../..')
@@ -33,8 +35,16 @@ async function scoreSet(set: SetName): Promise<boolean> {
   console.log(`  not verified by code: ${list(score.unverified)}`)
   console.log(`  changed since the run: ${list(score.changed)}`)
   console.log(`  rebuilt from its saved AI replies: ${untouched ? 'identical' : 'DIFFERENT'}`)
-  console.log(`  ${score.pass && untouched ? 'PASS' : 'FAIL'}`)
-  return score.pass && untouched
+  const pass = score.pass && untouched
+  // The demo shows score.json, so it must be exactly what this command computes.
+  const summary: SavedScore = { date: run.manifest.date, model: run.manifest.model, planted: score.planted, found: score.found.length, missed: score.missed, falseAlarms: score.falseAlarms, unverified: score.unverified, pass }
+  const file = join(folder, 'score.json')
+  if (!tuning && process.argv.includes('--write')) writeFileSync(file, `${JSON.stringify(summary, null, 1)}
+`)
+  const current = tuning || (existsSync(file) && isDeepStrictEqual(JSON.parse(readFileSync(file, 'utf8')), summary))
+  console.log(`  score.json: ${current ? 'matches' : 'missing or different (npm run score -- --write)'}`)
+  console.log(`  ${pass && current ? 'PASS' : 'FAIL'}`)
+  return pass && current
 }
 
 for (const set of tuning ? (['dev'] as const) : SETS) {
