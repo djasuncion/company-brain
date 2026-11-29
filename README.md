@@ -2,6 +2,8 @@
 
 Finds the gaps between how a company should work, how staff say it works, and what its records show.
 
+**Purpose:** personal practice in using AI and building apps and automations. Non-commercial, not for sale, and may be shown in a YouTube video.
+
 **Status:** V1 demo on invented data. Results and limits are in [docs/REPORT.md](docs/REPORT.md). Not deployed yet.
 
 ## Problem

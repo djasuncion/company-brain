@@ -6,9 +6,9 @@ Source: [BRIEF.md](BRIEF.md). Demand and competitors have not been researched.
 
 ## Objective
 
-Show potential clients one refund rule in three versions (SOP, staff, records), each linked to its source, then let a person decide which is right.
+As personal practice, show one refund rule in three versions (SOP, staff, records), each linked to its source, then let a person decide which is right.
 
-**Audience:** owners and operations managers of small companies, and people hiring an AI application builder.
+**Audience:** the owner, and possibly viewers of a YouTube video. The project is non-commercial and not for sale.
 
 **User flow**
 1. A visitor opens the replay and sees the invented company and its sources.
@@ -28,7 +28,7 @@ Show potential clients one refund rule in three versions (SOP, staff, records), 
 ### Hosting: Vercel Hobby (owner's choice)
 
 - Static output only: no functions, database, analytics or paid features.
-- Terms checked 2026-11-29: <https://vercel.com/legal/terms> limits Hobby to "personal or non-commercial use". The text checked does not define those words or mention portfolios. The fair-use page's "Never fair use" list was not fully readable, and the Acceptable Use Policy was not read.
+- Terms checked 2026-11-29: <https://vercel.com/legal/terms> limits Hobby to "personal or non-commercial use". The text checked does not define those words. The fair-use page's "Never fair use" list was not fully readable, and the Acceptable Use Policy was not read.
 - **Resolved 2026-11-29:** the owner confirmed this is a personal project on the free Hobby plan, with nothing paid. Keep the site free of sales, prices, ads and payments.
 - The owner creates the Vercel project and connects the repo. The builder never creates an account or project, changes settings, or enters credentials.
 - The build has no Vercel-only code, so it can move to another static host.
