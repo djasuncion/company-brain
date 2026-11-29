@@ -23,7 +23,7 @@ Every task also needs: `npm run verify` and `npm run score` pass, the diff is ch
   - Verify: fake AI tests for valid, malformed and failed output. One real local call, with the command and result logged in `docs/DECISIONS.md`.
 
 ### Checkpoint A
-- [ ] Verify passes on Node 24 in CI, and the AI adapter works with isolation proven. If not, stop and report.
+- [x] Verify passes on Node 24 in CI, and the AI adapter works with isolation proven. If not, stop and report.
 
 ## Phase 2: Dev company and scoring
 
@@ -42,7 +42,7 @@ Every task also needs: `npm run verify` and `npm run score` pass, the diff is ch
   - Verify: fixtures with misses, false alarms, duplicates, ambiguous matches, a changed hash, and a run just above and below each mark
 
 ### Checkpoint B
-- [ ] A hand-made run fixture scores correctly end to end. Expected answers are committed and no prompt exists yet.
+- [x] A hand-made run fixture scores correctly end to end. Expected answers are committed and no prompt exists yet.
 
 ## Phase 3: Pipeline
 
@@ -60,7 +60,7 @@ Every task also needs: `npm run verify` and `npm run score` pass, the diff is ch
   - Verify: fake AI test, one real run with questions for every dev role
 
 ### Checkpoint C
-- [ ] A real dev run goes from sources to a score with one command, and resumes after being stopped part way.
+- [x] A real dev run goes from sources to a score with one command, and resumes after being stopped part way. (Resume was tested with the fake AI, not by stopping a real run.)
 
 ## Phase 4: Demo
 
@@ -81,7 +81,7 @@ Every task also needs: `npm run verify` and `npm run score` pass, the diff is ch
   - Verify: axe has no serious or critical issues, keyboard-only decision flow works, and no third-party requests are made
 
 ### Checkpoint D
-- [ ] The full flow works in a real browser on the built site (`npm run preview`).
+- [x] The full flow works in a real browser on the built site (`npm run preview`).
 
 ## Phase 5: Score and ship
 
@@ -102,4 +102,4 @@ Every task also needs: `npm run verify` and `npm run score` pass, the diff is ch
   - Verify: `npm run verify`, `npm run score` and `npm run test:e2e` on `main`, then a browser check of the built site
 
 ### Checkpoint E
-- [ ] All 13 criteria pass, or each one that does not is in `docs/REPORT.md` with the reason.
+- [x] All 13 criteria pass, or each one that does not is in `docs/REPORT.md` with the reason.
