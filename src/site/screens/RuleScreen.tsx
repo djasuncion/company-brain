@@ -121,7 +121,7 @@ function VersionCard({ version, replay }: { version: Version; replay: Replay }) 
         <figure key={c.id}>
           {isSystemCheck(c)
             ? <p className="count"><span>In the system, {describeCheck(c)}.</span></p>
-            : <p className="count"><strong>{c.violations}</strong> of {c.total} refunds {describeCheck(c)}.{c.missing > 0 && <span className="small"> {c.missing} more had no data for this check.</span>}</p>}
+            : <p className="count"><strong>{c.violations}</strong> of {c.total} refunds {describeCheck(c)}.{c.missing > 0 && <span className="small"> {c.missing} more could not be checked because a value is empty.</span>}</p>}
           <figcaption><a href={`#/source/${c.id}`}>[record query]</a></figcaption>
         </figure>
       ))}

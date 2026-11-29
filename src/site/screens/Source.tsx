@@ -54,7 +54,7 @@ function CheckSource({ replay, id }: { replay: Replay; id: string }) {
     <>
       <Back />
       <h1 className="title">Record query</h1>
-      <p className="lede" data-cited="true">{isSystemCheck(check) ? `In the system, ${describeCheck(check)}.` : <><mark>{check.violations} of {check.total}</mark> refunds {describeCheck(check)}. {check.missing} had no data for this check.</>}</p>
+      <p className="lede" data-cited="true">{isSystemCheck(check) ? `In the system, ${describeCheck(check)}.` : <><mark>{check.violations} of {check.total}</mark> refunds {describeCheck(check)}. {check.missing} could not be checked because a value is empty.</>}</p>
       <p className="small">Counted by code from the read-only export. Check <code>{check.id}</code>.</p>
       {rows.length > 0 && (
         <div className="record-rows" tabIndex={0} role="region" aria-label="Matching refunds">

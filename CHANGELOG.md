@@ -16,3 +16,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Pipeline: statements, record checks, gaps and interview questions.
 - Demo: gaps, sources, decisions, searchable brain, interview questions and scores.
 - Published dev run: 15 of 15 planted gaps found, 0 false alarms (invented company, tuned on).
+- Single holdout run: 15 of 15 found, 1 false alarm (a documented exception counted as a violation).
+- Case study report.
+
+### Fixed
+- A rule citing two SOP sections drafts both, and an approval stays live until a newer draft is approved.

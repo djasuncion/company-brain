@@ -69,7 +69,7 @@ main { padding-block: 32px 80px; overflow-wrap: anywhere; }
 .rules a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 16px; padding: 14px 4px; text-decoration: none; }
 .rules a:hover { background: var(--shade); }
 .rule-name { font: 700 20px var(--serif); }
-.tags { display: flex; gap: 6px; flex-wrap: wrap; justify-content: end; }
+.tags { display: flex; gap: 6px; flex-wrap: wrap; justify-content: end; align-self: start; }
 .tag { font-size: 13px; border: 1px solid currentColor; padding: 0 8px; }
 .sop { --c: var(--sop); } .staff { --c: var(--staff); } .records { --c: var(--records); }
 .tag { color: var(--c); }

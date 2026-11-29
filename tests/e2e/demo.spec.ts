@@ -147,3 +147,11 @@ test('questions cover every role and say a person interviews', async ({ page }) 
   await expect(page.getByText('A person does every interview')).toBeVisible()
   await expect(page.locator('main .card')).toHaveCount(5)
 })
+
+test('the overview shows both recorded scores, labeled separately', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.locator('.labels')).toContainText('Replay of a recorded run on')
+  for (const title of ['Dev company (tuned on, shown here)', 'Holdout company (run once)']) {
+    await expect(page.locator('.scores .card', { hasText: title })).toContainText(/\d+ of 15 found/)
+  }
+})

@@ -88,13 +88,13 @@ Every task also needs: `npm run verify` and `npm run score` pass, the diff is ch
 - [x] **18. Tune and save the dev run** (deps: 11, 12, 17, size M)
   - Tune prompts on dev only, at most 3 attempts per cause, each attempt and score logged. Save the final run in `runs/dev/`.
   - Verify: `npm run score` meets the dev pass mark and prints every miss and false alarm. If it does not, log it and do not publish a pass.
-- [ ] **19. Freeze** (deps: 18, size S)
+- [x] **19. Freeze** (deps: 18, size S)
   - Commit recorded as the freeze, with hashes in the run manifest. No change to `prompts/`, `src/pipeline/`, `src/shared/` or `package-lock.json` after this.
   - Verify: a test that a changed prompt or pipeline file makes `npm run score` fail
-- [ ] **20. Holdout run** (deps: 19, and the owner's merged holdout)
+- [x] **20. Holdout run** (deps: 19, and the owner's merged holdout)
   - `npm run pipeline -- --set holdout`, once, saved to `runs/holdout/` whatever the result. Holdout missing: log it as blocked and continue with 21.
   - Verify: `npm run score` prints the result, and a second run is refused
-- [ ] **21. Report** (deps: 18, and 20 unless blocked, size S)
+- [x] **21. Report** (deps: 18, and 20 unless blocked, size S)
   - `docs/REPORT.md` as criterion 11, with the command and date for each score. README updated.
   - Verify: every number in the report matches printed command output, and a word count of the script
 - [ ] **22. Final check** (deps: 21, size S)

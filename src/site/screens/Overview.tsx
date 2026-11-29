@@ -35,7 +35,7 @@ export function Overview({ replay, rules, decisions }: { replay: Replay; rules: 
               <span className="rule-name">{rule.name}</span>
               <span className="tags">{versionsOf(rule, replay).map((v) => <span key={v.kind} className={`tag ${v.kind}`}>{VERSION_LABEL[v.kind]}</span>)}</span>
               <span className="small">{[...new Set(rule.gaps.map((g) => TYPE_LABEL[g.type]))].join(', ')}</span>
-              {decisions[rule.key] && <span className="small">{decisions[rule.key]?.pending ? 'Decided, not approved' : 'Approved'}</span>}
+              {decisions[rule.key] && <span className="small">{stateOf(decisions[rule.key])}</span>}
             </a>
           </li>
         ))}
@@ -46,9 +46,15 @@ export function Overview({ replay, rules, decisions }: { replay: Replay; rules: 
         <ScoreCard title="Dev company (tuned on, shown here)" score={replay.scores.dev} />
         <ScoreCard title="Holdout company (run once)" score={replay.scores.holdout} />
       </div>
+      <p className="small">The case study in the project repository (docs/REPORT.md) describes every miss and false alarm.</p>
       <p className="small">Both companies were written by AI of the same model family as the pipeline, so these scores do not predict results in a real company.</p>
     </>
   )
+}
+
+function stateOf(decision: Decisions[string] | undefined): string {
+  if (!decision?.pending) return 'Approved'
+  return decision.approved ? 'Approved, newer draft not approved' : 'Decided, not approved'
 }
 
 function ScoreCard({ title, score }: { title: string; score: SavedScore | null }) {
@@ -60,7 +66,7 @@ function ScoreCard({ title, score }: { title: string; score: SavedScore | null }
           <p className="big">{score.found} of {score.planted} found</p>
           <p>{score.pass ? 'Meets the pass mark' : 'Does not meet the pass mark'}</p>
           <p>Missed: {score.missed.length ? score.missed.join(', ') : 'none'}</p>
-          <p>False alarms: {score.falseAlarms.length ? score.falseAlarms.join(', ') : 'none'}</p>
+          <p>False alarms: {score.falseAlarms.length ? `${score.falseAlarms.length} (${score.falseAlarms.join(', ')} of that run)` : 'none'}</p>
           <p>Not verified by code: {score.unverified.length ? score.unverified.join(', ') : 'none'}</p>
           <p className="small">Recorded {score.date.slice(0, 10)} with {score.model}</p>
         </>
