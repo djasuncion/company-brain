@@ -83,7 +83,7 @@ A second `npm run pipeline -- --set holdout` printed `a saved holdout run exists
 
 | # | Criterion | State | Proof |
 |---|---|---|---|
-| 1 | `verify` and `score` pass on `main`, locally and in CI | See the final pull request's checks | CI runs both on Node 24 |
+| 1 | `verify` and `score` pass on `main`, locally and in CI | Met | `main` at `fe4969f`: both passed locally, and the [CI run](https://github.com/djasuncion/company-brain/actions/runs/46243680141) succeeded |
 | 2 | Dev set: 3 SOPs, 5 interviews, export, 15 gaps of 7 types, 8 look-alikes | Met | `tests/unit/dev-data.test.ts`; `check-data` printed `units: 71, gaps: 15, look-alikes: 8, refunds: 210`, `ok` |
 | 3 | Published dev run and one holdout run pass, hashes match | Met | Score output above |
 | 4 | Every quote is in its source, every count reproduces | Met | `not verified by code: none` for both |
@@ -95,6 +95,16 @@ A second `npm run pipeline -- --set holdout` printed `a saved holdout run exists
 | 10 | Browser and accessibility checks pass, no third-party requests | Met locally | `npm run test:e2e`: 30 passed (desktop and 375 px). Not part of CI |
 | 11 | This report | Met | |
 | 13 | `dist/` works under `npm run preview` | Met | The browser tests run against it |
+
+## Final checks on `main`
+
+Run on 2026-11-29 at commit `fe4969f`, after a fresh `npm ci`, on Node 26 (CI uses Node 24).
+
+| Command | Output |
+|---|---|
+| `npm run verify` | lint and typecheck clean, `Tests 169 passed (169)`, build succeeded |
+| `npm run score` (08:40:49Z) | both runs `PASS`, the same figures as above |
+| `npm run test:e2e` | `30 passed` |
 
 ## Blocked or skipped
 
