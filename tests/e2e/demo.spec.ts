@@ -164,18 +164,52 @@ test('the overview shows both recorded scores, labeled separately', async ({ pag
   }
 })
 
-test('every cited source can be left again, by Back and by the menu', async ({ page }) => {
-  await openRule(page)
-  const hrefs = await page.locator('.version figcaption a').evaluateAll((links) => links.map((a) => a.getAttribute('href') ?? ''))
-  expect(hrefs.some((h) => h.includes('check:'))).toBe(true)
-  for (const href of hrefs) {
-    await page.locator(`.version a[href="${href}"]`).first().click()
-    await expect(page.locator('[data-cited="true"]')).toBeVisible()
-    await expect(page.getByText('Demo data, invented company')).toBeInViewport()
-    await page.goBack()
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText(RULE)
+test('every cited source on every rule can be left again', async ({ page }) => {
+  test.setTimeout(120_000)
+  await page.goto('/')
+  await expect(page.locator('.rules a').first()).toBeVisible()
+  const rules = await page.locator('.rules a').evaluateAll((all) => all.map((a) => ({ href: a.getAttribute('href') ?? '', name: a.querySelector('.rule-name')?.textContent ?? '' })))
+  let records = 0
+  for (const rule of rules) {
+    await page.goto(`/${rule.href}`)
+    const title = page.getByRole('heading', { level: 1 })
+    await expect(title).toHaveText(rule.name)
+    const hrefs = await page.locator('.version figcaption a').evaluateAll((links) => links.map((a) => a.getAttribute('href') ?? ''))
+    records += hrefs.filter((h) => h.includes('check:')).length
+    for (const href of hrefs) {
+      for (const leave of ['browser Back', 'Back link', 'menu']) {
+        await page.locator(`.version a[href="${href}"]`).first().click()
+        await expect(page.locator('[data-cited="true"]')).toBeVisible()
+        if (leave === 'browser Back') await page.goBack()
+        else if (leave === 'Back link') await page.getByRole('link', { name: 'Back', exact: true }).click()
+        else {
+          await page.getByRole('navigation').getByRole('link', { name: 'The brain' }).click()
+          await expect(title).toHaveText('The brain')
+          await page.goto(`/${rule.href}`)
+        }
+        await expect(title).toHaveText(rule.name)
+      }
+    }
   }
-  await page.getByRole('link', { name: '[record query]' }).click()
-  await page.getByRole('navigation').getByRole('link', { name: 'The brain' }).click()
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('The brain')
+  expect(records).toBeGreaterThan(0)
+})
+
+test('the label bar never covers the focused link', async ({ page }) => {
+  await openRule(page)
+  await page.keyboard.press('End')
+  await page.locator('main a').last().focus()
+  const covered: string[] = []
+  for (let i = 0; i < 30; i++) {
+    await page.keyboard.press('Shift+Tab')
+    const hidden = await page.evaluate(() => {
+      const focused = document.activeElement
+      const bar = document.querySelector('.labels')
+      if (!focused || !bar || !focused.closest('main')) return null
+      const box = focused.getBoundingClientRect()
+      const top = bar.getBoundingClientRect()
+      return box.top < top.bottom && box.bottom > top.top ? focused.textContent : null
+    })
+    if (hidden) covered.push(hidden)
+  }
+  expect(covered).toEqual([])
 })

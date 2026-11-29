@@ -33,6 +33,8 @@
 }
 
 @layer base {
+  /* Keeps a focused or targeted element clear of the sticky label bar, which wraps on phones. */
+  html { scroll-padding-top: 64px; }
   body { background: var(--paper); color: var(--ink); font: 16px/1.55 var(--sans); }
   a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
   a:focus-visible, input:focus-visible, select:focus-visible, .record-rows:focus-visible { outline: 3px solid var(--sop); outline-offset: 2px; }
