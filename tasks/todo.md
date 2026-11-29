@@ -98,7 +98,7 @@ Every task also needs: `npm run verify` and `npm run score` pass, the diff is ch
   - `docs/REPORT.md` as criterion 11, with the command and date for each score. README updated.
   - Verify: every number in the report matches printed command output, and a word count of the script
 - [x] **22. Final check** (deps: 21, size S)
-  - Walk all 13 acceptance criteria on `main`, print the proof of each, and list what is blocked or skipped. Handoff note.
+  - Walk all 13 acceptance criteria on `main` (a crash found here was fixed afterward, see REPORT.md), print the proof of each, and list what is blocked or skipped. Handoff note.
   - Verify: `npm run verify`, `npm run score` and `npm run test:e2e` on `main`, then a browser check of the built site
 
 ### Checkpoint E

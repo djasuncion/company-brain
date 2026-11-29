@@ -83,16 +83,16 @@ A second `npm run pipeline -- --set holdout` printed `a saved holdout run exists
 
 | # | Criterion | State | Proof |
 |---|---|---|---|
-| 1 | `verify` and `score` pass on `main`, locally and in CI | Met | `main` at `fe4969f`: both passed locally, and the [CI run](https://github.com/djasuncion/company-brain/actions/runs/46243680141) succeeded |
+| 1 | `verify` and `score` pass on `main`, locally and in CI | Met | Both passed locally on `3b23403`. On `main`, they and the [CI run](https://github.com/djasuncion/company-brain/actions/runs/46243680141) passed at `fe4969f`, before the crash fix. The fix is merged only if the required CI check passes |
 | 2 | Dev set: 3 SOPs, 5 interviews, export, 15 gaps of 7 types, 8 look-alikes | Met | `tests/unit/dev-data.test.ts`; `check-data` printed `units: 71, gaps: 15, look-alikes: 8, refunds: 210`, `ok` |
 | 3 | Published dev run and one holdout run pass, hashes match | Met | Score output above |
 | 4 | Every quote is in its source, every count reproduces | Met | `not verified by code: none` for both |
 | 5 | Invented quote and unsupported parameter rejected | Met | `tests/unit/pipeline.test.ts`, first test |
-| 6 | Three versions side by side, each opens its source | Met after a late fix (see below) | Browser tests "one rule shows three versions" and "every cited source can be left again" |
+| 6 | Three versions side by side, each opens its source | Met after a late fix (see below) | Browser tests "one rule shows three versions" and "every cited source on every rule can be left again" |
 | 7 | Deciding changes nothing; approval shows in diff and search; reset | Met | Browser tests "deciding alone changes nothing" and "changing the choice blocks approval" |
 | 8 | Questions for every dev role | Met | 5 of 5 roles in `runs/dev/run.json` |
 | 9 | Replay, demo data and "not proof" labels; no personal names | Met for labels; names checked by AI reviewers | Browser tests; reviewer subagents |
-| 10 | Browser and accessibility checks pass, no third-party requests | Met locally | `npm run test:e2e`: 32 passed (desktop and 375 px). Not part of CI |
+| 10 | Browser and accessibility checks pass, no third-party requests | Met locally | `npm run test:e2e`: 34 passed (desktop and 375 px) on `3b23403`. Not part of CI |
 | 11 | This report | Met | |
 | 13 | `dist/` works under `npm run preview` | Met after a late fix (see below) | The browser tests and a scripted walk through the screens run against it |
 
@@ -101,18 +101,19 @@ A second `npm run pipeline -- --set holdout` printed `a saved holdout run exists
 At `main` commit `fe4969f`, `verify` (169 tests), `score` and 30 browser tests all passed, and the [CI run](https://github.com/djasuncion/company-brain/actions/runs/46243680141) succeeded. **The demo was still broken.** A separate walk through the built site showed that leaving the record query screen blanked the whole page (`l is not a function`).
 
 - **Cause:** a one-line React effect returned the result of `window.scrollTo`. In the Chromium used here (159) that is a promise, and React called it as cleanup.
-- **Why it was missed:** no browser test left that screen afterward, tests did not fail on page errors, and the screenshots and AI reviews before it did not catch it. Criteria 6 and 13 had been marked as met.
-- **Fix:** the effect no longer returns a value. A new test leaves every cited source by Back and by the menu; it failed before the fix with that error. Every browser test now fails on any page error.
-- **Also fixed from the same walk:** the demo data and replay labels stay on screen when a source scrolls to its cited line, and the amount column is no longer off the right edge of the record table.
+- **Why it was missed:** no browser test checked the page after leaving that screen inside the app, tests did not fail on page errors, and the screenshots and AI reviews before it did not catch it. Criteria 6 and 13 had been marked as met.
+- **Fix:** the effect no longer returns a value. The first new test left the sources of one rule and failed before the fix with that error. It was then widened to every citation on every rule, left by browser Back, the on-page Back link and the menu. Every browser test now fails on any page error.
+- **Also fixed from the same walk:** the demo data and replay labels stay on screen when a source scrolls to its cited line, and the amount column now sits next to the record ID instead of off the right edge.
+- **A second bug, from that label fix:** the fixed label bar could completely hide a keyboard-focused link. A reviewer found it, the accessibility scan had not. A new test failed on it at both widths before the fix.
 
-Run on 2026-11-29 with the fix, on Node 26 (CI uses Node 24):
+Run on 2026-11-29 on the fix branch before merge, at commit `3b23403` with a clean checkout, on Node 26 (CI uses Node 24):
 
 | Command | Output |
 |---|---|
 | `npm run verify` | lint and typecheck clean, `Tests 169 passed (169)`, build succeeded |
-| `npm run score` | both runs `PASS`, the same figures as above |
-| `npm run test:e2e` | `32 passed` |
-| Scripted walk in headless Chromium: rule, interview line, record query, back, approve, brain, questions | 0 console errors, screenshots viewed |
+| `npm run score` (09:03:37Z) | both runs `PASS`, the same figures as above |
+| `npm run test:e2e` | `34 passed` |
+| Scripted walk in headless Chromium (before the label bar fix): rule, interview line, record query, back, approve, brain, questions | 0 console errors, screenshots viewed |
 
 The walk is a script with screenshots, not a person using the site.
 
