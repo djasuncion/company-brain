@@ -14,7 +14,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "verify": "npm run lint && npm run typecheck && npm run test && npm run build",
-    "score": "node src/score/cli.ts"
+    "score": "node src/score/cli.ts",
+    "check-data": "node src/shared/check-data.ts"
   },
   "dependencies": {
     "react": "19.3.1",

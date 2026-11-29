@@ -10,7 +10,7 @@ Every task also needs: `npm run verify` and `npm run score` pass, the diff is ch
   - `package.json`, lockfile, strict TypeScript, Vite React page, ESLint, Vitest, `verify` and `score` scripts, `.gitattributes` (`eol=lf`), `.ignore` for `eval/holdout/`
   - `score` prints "not run" for both sets and exits 0. Dev port 4101, preview port 4201.
   - Verify: `npm ci`, `npm run verify` and `npm run score` pass locally and in CI
-- [ ] **2. Schemas and loader** (deps: 1, size M)
+- [x] **2. Schemas and loader** (deps: 1, size M)
   - Zod schemas and parsers for `company.json`, SOPs, interviews and `expected.json`. IDs as in the spec.
   - `npm run check-data -- --set dev|holdout` prints counts and error locations, never contents
   - Verify: unit tests with valid and malformed fixtures, including a missing section, a duplicate ID and a wrong gap count
