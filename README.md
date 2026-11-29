@@ -2,7 +2,7 @@
 
 Finds the gaps between how a company should work, how staff say it works, and what its records show.
 
-**Status:** planning, nothing built yet.
+**Status:** in progress, no results yet.
 
 ## Problem
 Written procedures go out of date, staff work around them, and records show something else. Nobody compares all three.
@@ -14,7 +14,9 @@ Compare SOPs, human-led interviews and record exports, list the gaps with source
 
 | Part | Choice |
 |---|---|
-| All | Not chosen yet, decided in `docs/SPEC.md` |
+| Demo | Vite, React, TypeScript (static) |
+| Pipeline | Node CLI and local Claude Code |
+| Tests | Vitest |
 
 ## Versioning policy
 [Semantic Versioning](https://semver.org/), with changes in [CHANGELOG.md](CHANGELOG.md).
