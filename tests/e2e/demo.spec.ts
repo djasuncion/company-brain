@@ -180,6 +180,7 @@ test('every cited source on every rule can be left again', async ({ page }) => {
       for (const leave of ['browser Back', 'Back link', 'menu']) {
         await page.locator(`.version a[href="${href}"]`).first().click()
         await expect(page.locator('[data-cited="true"]')).toBeVisible()
+        await expect(page.getByText('Demo data, invented company')).toBeInViewport()
         if (leave === 'browser Back') await page.goBack()
         else if (leave === 'Back link') await page.getByRole('link', { name: 'Back', exact: true }).click()
         else {
@@ -198,7 +199,9 @@ test('the label bar never covers the focused link', async ({ page }) => {
   await openRule(page)
   await page.keyboard.press('End')
   await page.locator('main a').last().focus()
+  await expect(page.locator('.labels')).toBeVisible()
   const covered: string[] = []
+  let compared = 0
   for (let i = 0; i < 30; i++) {
     await page.keyboard.press('Shift+Tab')
     const hidden = await page.evaluate(() => {
@@ -207,9 +210,12 @@ test('the label bar never covers the focused link', async ({ page }) => {
       if (!focused || !bar || !focused.closest('main')) return null
       const box = focused.getBoundingClientRect()
       const top = bar.getBoundingClientRect()
-      return box.top < top.bottom && box.bottom > top.top ? focused.textContent : null
+      return { text: focused.textContent ?? '', covered: box.top < top.bottom && box.bottom > top.top }
     })
-    if (hidden) covered.push(hidden)
+    if (!hidden) continue
+    compared++
+    if (hidden.covered) covered.push(hidden.text)
   }
+  expect(compared).toBeGreaterThanOrEqual(5)
   expect(covered).toEqual([])
 })
