@@ -42,10 +42,12 @@ function Marked({ text, quote }: { text: string; quote: string }) {
   return <>{flat.slice(0, at)}<mark>{part}</mark>{flat.slice(at + part.length)}</>
 }
 
-const COLUMNS = ['id', 'delivered_at', 'requested_at', 'approved_at', 'approved_by_role', 'inspected_at', 'completed_at', 'completed_by_role', 'amount_cents', 'method', 'paid_by', 'status']
+const COLUMNS = ['id', 'amount_cents', 'delivered_at', 'requested_at', 'approved_at', 'approved_by_role', 'inspected_at', 'completed_at', 'completed_by_role', 'method', 'paid_by', 'status']
 
 function CheckSource({ replay, id }: { replay: Replay; id: string }) {
-  useEffect(() => window.scrollTo(0, 0), [id])
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [id])
   const check = replay.checks.find((c) => canonical(c.id) === canonical(id))
   if (!check) return <><h1 className="title">Source not found</h1><p><a href="#/">Back to all gaps</a></p></>
   const ids = new Set(check.recordIds)

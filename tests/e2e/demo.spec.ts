@@ -2,6 +2,14 @@ import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
 
 const RULE = /approval limit/i
+
+// A crash can leave a later step looking fine, so every test fails on any page error.
+const pageErrors: string[] = []
+test.beforeEach(({ page }) => {
+  pageErrors.length = 0
+  page.on('pageerror', (error) => pageErrors.push(error.message))
+})
+test.afterEach(() => expect(pageErrors).toEqual([]))
 async function openRule(page: Page): Promise<void> {
   await page.goto('/')
   await page.getByRole('link', { name: RULE }).first().click()
@@ -154,4 +162,59 @@ test('the overview shows both recorded scores, labeled separately', async ({ pag
   for (const title of ['Dev company (tuned on, shown here)', 'Holdout company (run once)']) {
     await expect(page.locator('.scores .card', { hasText: title })).toContainText(/\d+ of 15 found/)
   }
+})
+
+test('every cited source on every rule can be left again', async ({ page }) => {
+  test.setTimeout(120_000)
+  await page.goto('/')
+  await expect(page.locator('.rules a').first()).toBeVisible()
+  const rules = await page.locator('.rules a').evaluateAll((all) => all.map((a) => ({ href: a.getAttribute('href') ?? '', name: a.querySelector('.rule-name')?.textContent ?? '' })))
+  let records = 0
+  for (const rule of rules) {
+    await page.goto(`/${rule.href}`)
+    const title = page.getByRole('heading', { level: 1 })
+    await expect(title).toHaveText(rule.name)
+    const hrefs = await page.locator('.version figcaption a').evaluateAll((links) => links.map((a) => a.getAttribute('href') ?? ''))
+    records += hrefs.filter((h) => h.includes('check:')).length
+    for (const href of hrefs) {
+      for (const leave of ['browser Back', 'Back link', 'menu']) {
+        await page.locator(`.version a[href="${href}"]`).first().click()
+        await expect(page.locator('[data-cited="true"]')).toBeVisible()
+        await expect(page.getByText('Demo data, invented company')).toBeInViewport()
+        if (leave === 'browser Back') await page.goBack()
+        else if (leave === 'Back link') await page.getByRole('link', { name: 'Back', exact: true }).click()
+        else {
+          await page.getByRole('navigation').getByRole('link', { name: 'The brain' }).click()
+          await expect(title).toHaveText('The brain')
+          await page.goto(`/${rule.href}`)
+        }
+        await expect(title).toHaveText(rule.name)
+      }
+    }
+  }
+  expect(records).toBeGreaterThan(0)
+})
+
+test('the label bar never covers the focused link', async ({ page }) => {
+  await openRule(page)
+  await page.locator('main a').last().focus()
+  await expect(page.locator('.labels')).toBeVisible()
+  const covered: string[] = []
+  let compared = 0
+  for (let i = 0; i < 30; i++) {
+    await page.keyboard.press('Shift+Tab')
+    const hidden = await page.evaluate(() => {
+      const focused = document.activeElement
+      const bar = document.querySelector('.labels')
+      if (!focused || !bar || !focused.closest('main')) return null
+      const box = focused.getBoundingClientRect()
+      const top = bar.getBoundingClientRect()
+      return { text: focused.textContent ?? '', covered: box.top < top.bottom && box.bottom > top.top }
+    })
+    if (!hidden) continue
+    compared++
+    if (hidden.covered) covered.push(hidden.text)
+  }
+  expect(compared).toBeGreaterThanOrEqual(5)
+  expect(covered).toEqual([])
 })

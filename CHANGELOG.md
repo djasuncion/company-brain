@@ -20,4 +20,5 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Case study report.
 
 ### Fixed
+- Leaving the record query screen no longer blanks the demo. Labels stay on screen, and the record table shows the amount next to the record ID. The label bar no longer hides a focused link.
 - A rule citing two SOP sections drafts both, and an approval stays live until a newer draft is approved.
