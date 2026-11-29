@@ -197,7 +197,6 @@ test('every cited source on every rule can be left again', async ({ page }) => {
 
 test('the label bar never covers the focused link', async ({ page }) => {
   await openRule(page)
-  await page.keyboard.press('End')
   await page.locator('main a').last().focus()
   await expect(page.locator('.labels')).toBeVisible()
   const covered: string[] = []
