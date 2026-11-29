@@ -1,0 +1,301 @@
+{
+  "gaps": [
+    {
+      "id": "G01",
+      "type": "sop_vs_people",
+      "summary": "SOP sends refunds over $150 to the Support lead; a Support agent approves up to $200.",
+      "evidence": [
+        [
+          "sop-1:S3"
+        ],
+        [
+          "int-2:L4"
+        ]
+      ]
+    },
+    {
+      "id": "G02",
+      "type": "sop_vs_records",
+      "summary": "Refunds over $150 were approved without the Support lead.",
+      "evidence": [
+        [
+          "sop-1:S3"
+        ],
+        [
+          "check:approval_limit:15000,Support lead"
+        ]
+      ]
+    },
+    {
+      "id": "G03",
+      "type": "people_vs_people",
+      "summary": "Staff disagree on whether the Support lead is needed above $150 or only above $200.",
+      "evidence": [
+        [
+          "int-1:L6",
+          "int-3:L4"
+        ],
+        [
+          "int-2:L4"
+        ]
+      ]
+    },
+    {
+      "id": "G04",
+      "type": "sop_vs_people",
+      "summary": "SOP allows only the Finance clerk to complete payments; the Support lead completes some at month end.",
+      "evidence": [
+        [
+          "sop-3:S2"
+        ],
+        [
+          "int-3:L8"
+        ]
+      ]
+    },
+    {
+      "id": "G05",
+      "type": "sop_vs_records",
+      "summary": "Some refund payments were completed by a role other than the Finance clerk.",
+      "evidence": [
+        [
+          "sop-3:S2"
+        ],
+        [
+          "check:allowed_role:completed_by_role,Finance clerk"
+        ]
+      ]
+    },
+    {
+      "id": "G06",
+      "type": "people_vs_people",
+      "summary": "The Finance clerk says nobody else completes payments; the Support lead says they complete some.",
+      "evidence": [
+        [
+          "int-5:L2"
+        ],
+        [
+          "int-3:L8"
+        ]
+      ]
+    },
+    {
+      "id": "G07",
+      "type": "sop_vs_people",
+      "summary": "SOP requires opening every returned item; the Warehouse technician leaves items under $25 sealed.",
+      "evidence": [
+        [
+          "sop-2:S2"
+        ],
+        [
+          "int-4:L4"
+        ]
+      ]
+    },
+    {
+      "id": "G08",
+      "type": "sop_vs_records",
+      "summary": "Some payments were completed before the refund was approved.",
+      "evidence": [
+        [
+          "sop-3:S1"
+        ],
+        [
+          "check:step_order:approved_at,completed_at"
+        ]
+      ]
+    },
+    {
+      "id": "G09",
+      "type": "sop_vs_records",
+      "summary": "Some refunds were completed more than 10 days after the request.",
+      "evidence": [
+        [
+          "sop-3:S4"
+        ],
+        [
+          "check:processing_time:10"
+        ]
+      ]
+    },
+    {
+      "id": "G10",
+      "type": "no_sop",
+      "summary": "No SOP covers card disputes, for which staff send evidence to the card company.",
+      "evidence": [
+        [
+          "int-1:L14",
+          "int-5:L14"
+        ]
+      ]
+    },
+    {
+      "id": "G11",
+      "type": "no_sop",
+      "summary": "No SOP covers return parcels that never arrive.",
+      "evidence": [
+        [
+          "int-4:L10"
+        ]
+      ]
+    },
+    {
+      "id": "G12",
+      "type": "no_owner",
+      "summary": "Nobody owns the month-end comparison with the bank statement.",
+      "evidence": [
+        [
+          "sop-3:S6",
+          "int-5:L12"
+        ],
+        [
+          "meta:owner:reconciliation"
+        ]
+      ]
+    },
+    {
+      "id": "G13",
+      "type": "data_not_recorded",
+      "summary": "The inspection date and time must be recorded, but the export has no inspected_at column.",
+      "evidence": [
+        [
+          "sop-2:S3",
+          "int-4:L6"
+        ],
+        [
+          "meta:column:inspected_at",
+          "check:field_exists:inspected_at"
+        ]
+      ]
+    },
+    {
+      "id": "G14",
+      "type": "data_not_recorded",
+      "summary": "Bicycle serial numbers must be recorded, but the export has no serial_number column.",
+      "evidence": [
+        [
+          "sop-2:S4",
+          "int-4:L8"
+        ],
+        [
+          "meta:column:serial_number",
+          "check:field_exists:serial_number"
+        ]
+      ]
+    },
+    {
+      "id": "G15",
+      "type": "system_unsupported",
+      "summary": "Incomplete returns need the status awaiting_parts, which the system does not have.",
+      "evidence": [
+        [
+          "sop-2:S5",
+          "int-1:L12"
+        ],
+        [
+          "meta:status",
+          "check:status_supported:awaiting_parts"
+        ]
+      ]
+    }
+  ],
+  "lookAlikes": [
+    {
+      "id": "N01",
+      "summary": "Some requests came exactly 45 days after delivery, which is within the window.",
+      "evidence": [
+        [
+          "sop-1:S2"
+        ],
+        [
+          "check:refund_window:45"
+        ]
+      ]
+    },
+    {
+      "id": "N02",
+      "summary": "\"Fifteen cents of every dollar\" is the same as the 15% restocking fee.",
+      "evidence": [
+        [
+          "sop-1:S5"
+        ],
+        [
+          "int-1:L10"
+        ]
+      ]
+    },
+    {
+      "id": "N03",
+      "summary": "Not charging the fee on a faulty item is a documented exception.",
+      "evidence": [
+        [
+          "sop-1:S5"
+        ],
+        [
+          "int-2:L8"
+        ]
+      ]
+    },
+    {
+      "id": "N04",
+      "summary": "Payments by a different method are all closed cards, a documented exception.",
+      "evidence": [
+        [
+          "sop-3:S3"
+        ],
+        [
+          "check:method_match"
+        ]
+      ]
+    },
+    {
+      "id": "N05",
+      "summary": "Asking for photos and not asking for photos describe different refund reasons, as the SOP says.",
+      "evidence": [
+        [
+          "int-1:L8"
+        ],
+        [
+          "int-2:L6"
+        ]
+      ]
+    },
+    {
+      "id": "N06",
+      "summary": "One agent does not know who owns customer updates, but the step has an owner.",
+      "evidence": [
+        [
+          "int-2:L10"
+        ],
+        [
+          "meta:owner:customer_update"
+        ]
+      ]
+    },
+    {
+      "id": "N07",
+      "summary": "\"Done and dusted\" is a nickname for the supported status completed.",
+      "evidence": [
+        [
+          "int-5:L10"
+        ],
+        [
+          "meta:status",
+          "check:status_supported:completed"
+        ]
+      ]
+    },
+    {
+      "id": "N08",
+      "summary": "The 30 day window is described as a past rule; the current one matches the SOP.",
+      "evidence": [
+        [
+          "sop-1:S2"
+        ],
+        [
+          "int-3:L6"
+        ]
+      ]
+    }
+  ]
+}

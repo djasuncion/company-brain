@@ -1,0 +1,37 @@
+{
+  "name": "Tamberwick Cycleworks",
+  "demo": true,
+  "roles": [
+    "Support agent",
+    "Support lead",
+    "Warehouse technician",
+    "Finance clerk",
+    "Operations manager"
+  ],
+  "steps": [
+    {
+      "id": "request",
+      "ownerRole": "Support agent"
+    },
+    {
+      "id": "inspection",
+      "ownerRole": "Warehouse technician"
+    },
+    {
+      "id": "approval",
+      "ownerRole": "Support lead"
+    },
+    {
+      "id": "payment",
+      "ownerRole": "Finance clerk"
+    },
+    {
+      "id": "customer_update",
+      "ownerRole": "Support agent"
+    },
+    {
+      "id": "reconciliation",
+      "ownerRole": null
+    }
+  ]
+}
