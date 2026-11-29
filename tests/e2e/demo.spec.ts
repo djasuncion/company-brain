@@ -2,6 +2,14 @@ import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
 
 const RULE = /approval limit/i
+
+// A crash can leave a later step looking fine, so every test fails on any page error.
+const pageErrors: string[] = []
+test.beforeEach(({ page }) => {
+  pageErrors.length = 0
+  page.on('pageerror', (error) => pageErrors.push(error.message))
+})
+test.afterEach(() => expect(pageErrors).toEqual([]))
 async function openRule(page: Page): Promise<void> {
   await page.goto('/')
   await page.getByRole('link', { name: RULE }).first().click()
@@ -154,4 +162,20 @@ test('the overview shows both recorded scores, labeled separately', async ({ pag
   for (const title of ['Dev company (tuned on, shown here)', 'Holdout company (run once)']) {
     await expect(page.locator('.scores .card', { hasText: title })).toContainText(/\d+ of 15 found/)
   }
+})
+
+test('every cited source can be left again, by Back and by the menu', async ({ page }) => {
+  await openRule(page)
+  const hrefs = await page.locator('.version figcaption a').evaluateAll((links) => links.map((a) => a.getAttribute('href') ?? ''))
+  expect(hrefs.some((h) => h.includes('check:'))).toBe(true)
+  for (const href of hrefs) {
+    await page.locator(`.version a[href="${href}"]`).first().click()
+    await expect(page.locator('[data-cited="true"]')).toBeVisible()
+    await expect(page.getByText('Demo data, invented company')).toBeInViewport()
+    await page.goBack()
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(RULE)
+  }
+  await page.getByRole('link', { name: '[record query]' }).click()
+  await page.getByRole('navigation').getByRole('link', { name: 'The brain' }).click()
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('The brain')
 })

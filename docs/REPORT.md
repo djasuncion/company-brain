@@ -88,23 +88,33 @@ A second `npm run pipeline -- --set holdout` printed `a saved holdout run exists
 | 3 | Published dev run and one holdout run pass, hashes match | Met | Score output above |
 | 4 | Every quote is in its source, every count reproduces | Met | `not verified by code: none` for both |
 | 5 | Invented quote and unsupported parameter rejected | Met | `tests/unit/pipeline.test.ts`, first test |
-| 6 | Three versions side by side, each opens its source | Met | Browser test "one rule shows three versions" |
+| 6 | Three versions side by side, each opens its source | Met after a late fix (see below) | Browser tests "one rule shows three versions" and "every cited source can be left again" |
 | 7 | Deciding changes nothing; approval shows in diff and search; reset | Met | Browser tests "deciding alone changes nothing" and "changing the choice blocks approval" |
 | 8 | Questions for every dev role | Met | 5 of 5 roles in `runs/dev/run.json` |
 | 9 | Replay, demo data and "not proof" labels; no personal names | Met for labels; names checked by AI reviewers | Browser tests; reviewer subagents |
-| 10 | Browser and accessibility checks pass, no third-party requests | Met locally | `npm run test:e2e`: 30 passed (desktop and 375 px). Not part of CI |
+| 10 | Browser and accessibility checks pass, no third-party requests | Met locally | `npm run test:e2e`: 32 passed (desktop and 375 px). Not part of CI |
 | 11 | This report | Met | |
-| 13 | `dist/` works under `npm run preview` | Met | The browser tests run against it |
+| 13 | `dist/` works under `npm run preview` | Met after a late fix (see below) | The browser tests and a scripted walk through the screens run against it |
 
-## Final checks on `main`
+## Final checks, and a crash they found
 
-Run on 2026-11-29 at commit `fe4969f`, after a fresh `npm ci`, on Node 26 (CI uses Node 24).
+At `main` commit `fe4969f`, `verify` (169 tests), `score` and 30 browser tests all passed, and the [CI run](https://github.com/djasuncion/company-brain/actions/runs/46243680141) succeeded. **The demo was still broken.** A separate walk through the built site showed that leaving the record query screen blanked the whole page (`l is not a function`).
+
+- **Cause:** a one-line React effect returned the result of `window.scrollTo`. In the Chromium used here (159) that is a promise, and React called it as cleanup.
+- **Why it was missed:** no browser test left that screen afterward, tests did not fail on page errors, and the screenshots and AI reviews before it did not catch it. Criteria 6 and 13 had been marked as met.
+- **Fix:** the effect no longer returns a value. A new test leaves every cited source by Back and by the menu; it failed before the fix with that error. Every browser test now fails on any page error.
+- **Also fixed from the same walk:** the demo data and replay labels stay on screen when a source scrolls to its cited line, and the amount column is no longer off the right edge of the record table.
+
+Run on 2026-11-29 with the fix, on Node 26 (CI uses Node 24):
 
 | Command | Output |
 |---|---|
 | `npm run verify` | lint and typecheck clean, `Tests 169 passed (169)`, build succeeded |
-| `npm run score` (08:40:49Z) | both runs `PASS`, the same figures as above |
-| `npm run test:e2e` | `30 passed` |
+| `npm run score` | both runs `PASS`, the same figures as above |
+| `npm run test:e2e` | `32 passed` |
+| Scripted walk in headless Chromium: rule, interview line, record query, back, approve, brain, questions | 0 console errors, screenshots viewed |
+
+The walk is a script with screenshots, not a person using the site.
 
 ## Blocked or skipped
 
