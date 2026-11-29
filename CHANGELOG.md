@@ -7,3 +7,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Added
 - Project folders, rules and brief.
 - V1 spec, plan and build scaffold.
+- Source parsers, schemas and `npm run check-data`.
+- Record loading and nine record checks.
+- Isolated Claude Code adapter with saved, resumable calls.
+- Dev company with 15 planted gaps and 8 look-alikes.
+- Quote and gap validation.
+- Scorer with hash, quote and count checks.
+- Pipeline: statements, record checks, gaps and interview questions.

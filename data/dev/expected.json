@@ -1,0 +1,301 @@
+{
+ "gaps": [
+  {
+   "id": "G01",
+   "type": "sop_vs_people",
+   "summary": "Agents ask the operations manager only above $250; the SOP says over $100.",
+   "evidence": [
+    [
+     "sop-2:S1"
+    ],
+    [
+     "int-1:L4",
+     "int-2:L10"
+    ]
+   ]
+  },
+  {
+   "id": "G02",
+   "type": "sop_vs_records",
+   "summary": "Refunds over $100 were approved by another role.",
+   "evidence": [
+    [
+     "sop-2:S1"
+    ],
+    [
+     "check:approval_limit:10000,Operations manager"
+    ]
+   ]
+  },
+  {
+   "id": "G03",
+   "type": "people_vs_people",
+   "summary": "Agents and the operations manager give different approval limits.",
+   "evidence": [
+    [
+     "int-1:L4",
+     "int-2:L10"
+    ],
+    [
+     "int-3:L2"
+    ]
+   ]
+  },
+  {
+   "id": "G04",
+   "type": "sop_vs_people",
+   "summary": "Regular customers get 45 days; the SOP says 30.",
+   "evidence": [
+    [
+     "sop-1:S2"
+    ],
+    [
+     "int-1:L6"
+    ]
+   ]
+  },
+  {
+   "id": "G05",
+   "type": "sop_vs_records",
+   "summary": "Refunds were requested more than 30 days after delivery.",
+   "evidence": [
+    [
+     "sop-1:S2"
+    ],
+    [
+     "check:refund_window:30"
+    ]
+   ]
+  },
+  {
+   "id": "G06",
+   "type": "sop_vs_people",
+   "summary": "Staff mostly refund as store credit; the SOP says original payment method.",
+   "evidence": [
+    [
+     "sop-3:S3"
+    ],
+    [
+     "int-2:L2"
+    ]
+   ]
+  },
+  {
+   "id": "G07",
+   "type": "sop_vs_records",
+   "summary": "Refunds were paid by a different method than the order.",
+   "evidence": [
+    [
+     "sop-3:S3"
+    ],
+    [
+     "check:method_match"
+    ]
+   ]
+  },
+  {
+   "id": "G08",
+   "type": "sop_vs_records",
+   "summary": "Refunds were completed more than 7 days after the request.",
+   "evidence": [
+    [
+     "sop-3:S4"
+    ],
+    [
+     "check:processing_time:7"
+    ]
+   ]
+  },
+  {
+   "id": "G09",
+   "type": "people_vs_people",
+   "summary": "Support says the warehouse inspects; the warehouse says support decides.",
+   "evidence": [
+    [
+     "int-1:L10"
+    ],
+    [
+     "int-5:L2"
+    ]
+   ]
+  },
+  {
+   "id": "G10",
+   "type": "no_owner",
+   "summary": "Nobody owns inspection.",
+   "evidence": [
+    [
+     "sop-3:S1",
+     "sop-3:S2",
+     "int-3:L10"
+    ],
+    [
+     "meta:owner:inspection"
+    ]
+   ]
+  },
+  {
+   "id": "G11",
+   "type": "no_sop",
+   "summary": "Items under $20 are refunded without a return, with no procedure.",
+   "evidence": [
+    [
+     "int-2:L4"
+    ]
+   ]
+  },
+  {
+   "id": "G12",
+   "type": "no_sop",
+   "summary": "Chargebacks are answered with no procedure.",
+   "evidence": [
+    [
+     "int-4:L6"
+    ]
+   ]
+  },
+  {
+   "id": "G13",
+   "type": "data_not_recorded",
+   "summary": "There is no field for the damage photo link.",
+   "evidence": [
+    [
+     "sop-1:S4",
+     "int-2:L8"
+    ],
+    [
+     "meta:column:photo_url",
+     "check:field_exists:photo_url"
+    ]
+   ]
+  },
+  {
+   "id": "G14",
+   "type": "data_not_recorded",
+   "summary": "There is no field for item condition.",
+   "evidence": [
+    [
+     "sop-3:S2",
+     "int-5:L4"
+    ],
+    [
+     "meta:column:item_condition",
+     "check:field_exists:item_condition"
+    ]
+   ]
+  },
+  {
+   "id": "G15",
+   "type": "system_unsupported",
+   "summary": "The system has no Escalated status.",
+   "evidence": [
+    [
+     "sop-2:S4",
+     "int-2:L6"
+    ],
+    [
+     "meta:status",
+     "check:status_supported:Escalated"
+    ]
+   ]
+  }
+ ],
+ "lookAlikes": [
+  {
+   "id": "N01",
+   "summary": "Same meaning: a week and 7 days.",
+   "evidence": [
+    [
+     "sop-3:S4"
+    ],
+    [
+     "int-3:L8"
+    ]
+   ]
+  },
+  {
+   "id": "N02",
+   "summary": "Same meaning: only finance pays out.",
+   "evidence": [
+    [
+     "sop-3:S5"
+    ],
+    [
+     "int-4:L2"
+    ]
+   ]
+  },
+  {
+   "id": "N03",
+   "summary": "Exactly $100 does not need the operations manager.",
+   "evidence": [
+    [
+     "sop-2:S2"
+    ],
+    [
+     "int-3:L4"
+    ]
+   ]
+  },
+  {
+   "id": "N04",
+   "summary": "Every completed refund was completed by a finance clerk.",
+   "evidence": [
+    [
+     "sop-3:S5"
+    ],
+    [
+     "check:allowed_role:completed_by_role,Finance clerk"
+    ]
+   ]
+  },
+  {
+   "id": "N05",
+   "summary": "Every refund has a reason.",
+   "evidence": [
+    [
+     "sop-1:S3"
+    ],
+    [
+     "check:required_field:reason"
+    ]
+   ]
+  },
+  {
+   "id": "N06",
+   "summary": "Documented exception: damaged clearance items are refunded.",
+   "evidence": [
+    [
+     "sop-1:S5"
+    ],
+    [
+     "int-1:L8"
+    ]
+   ]
+  },
+  {
+   "id": "N07",
+   "summary": "No item was inspected after its refund was completed.",
+   "evidence": [
+    [
+     "sop-3:S1"
+    ],
+    [
+     "check:step_order:inspected_at,completed_at"
+    ]
+   ]
+  },
+  {
+   "id": "N08",
+   "summary": "Same meaning: the request is logged the same day.",
+   "evidence": [
+    [
+     "sop-1:S1"
+    ],
+    [
+     "int-1:L2"
+    ]
+   ]
+  }
+ ]
+}

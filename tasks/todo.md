@@ -10,14 +10,14 @@ Every task also needs: `npm run verify` and `npm run score` pass, the diff is ch
   - `package.json`, lockfile, strict TypeScript, Vite React page, ESLint, Vitest, `verify` and `score` scripts, `.gitattributes` (`eol=lf`), `.ignore` for `eval/holdout/`
   - `score` prints "not run" for both sets and exits 0. Dev port 4101, preview port 4201.
   - Verify: `npm ci`, `npm run verify` and `npm run score` pass locally and in CI
-- [ ] **2. Schemas and loader** (deps: 1, size M)
+- [x] **2. Schemas and loader** (deps: 1, size M)
   - Zod schemas and parsers for `company.json`, SOPs, interviews and `expected.json`. IDs as in the spec.
   - `npm run check-data -- --set dev|holdout` prints counts and error locations, never contents
   - Verify: unit tests with valid and malformed fixtures, including a missing section, a duplicate ID and a wrong gap count
-- [ ] **3. Records and checks** (deps: 2, size M)
+- [x] **3. Records and checks** (deps: 2, size M)
   - Load `export.sql` into memory, set `query_only`, and run all nine checks
   - Verify: tests for each check at, above and below the limit, missing values, UTC day boundaries, cents, and a write that is refused. Pass on Node 24 (CI) and 26.
-- [ ] **4. Claude Code adapter** (deps: 2, size M)
+- [x] **4. Claude Code adapter** (deps: 2, size M)
   - One function with a real and a fake version, from an empty temporary folder, with no tools. At most two retries on bad schema, with saved calls for resume.
   - Prove isolation: a marker in a temporary project instructions file does not appear in the answer, and the model cannot read a file
   - Verify: fake AI tests for valid, malformed and failed output. One real local call, with the command and result logged in `docs/DECISIONS.md`.
@@ -27,17 +27,17 @@ Every task also needs: `npm run verify` and `npm run score` pass, the diff is ch
 
 ## Phase 2: Dev company and scoring
 
-- [ ] **5. Dev SOPs and interviews** (deps: 2, size M)
+- [x] **5. Dev SOPs and interviews** (deps: 2, size M)
   - Invented company, 3 SOPs, 5 scripted interviews, roles only. Name checked by web search and logged.
   - `expected.json` has the 15 gaps (all 7 types) and 8 look-alikes, committed before any prompt exists
   - Verify: `npm run check-data -- --set dev` passes, and a read-through confirms each expected ID supports its gap
-- [ ] **6. Dev records** (deps: 3, 5, size S)
+- [x] **6. Dev records** (deps: 3, 5, size S)
   - `export.sql` with 150 to 300 refunds, including the planted violations and values exactly on the limits
   - Verify: a test runs each expected `sop_vs_records` check and finds at least one violation, and each on-the-limit look-alike finds none
-- [ ] **7. Quote and gap validation** (deps: 3, size M)
+- [x] **7. Quote and gap validation** (deps: 3, size M)
   - Quote check, parameter-in-quote check, evidence rules for all 7 types, duplicate removal, rejection log
   - Verify: for each rule, one passing and one failing test, plus an invented quote and an unsupported parameter (criterion 5)
-- [ ] **8. Scorer** (deps: 2, 7, size M)
+- [x] **8. Scorer** (deps: 2, 7, size M)
   - Maximum one-to-one matching, found/missed/false alarm lists, pass marks, hash checks, quote and count re-verification
   - Verify: fixtures with misses, false alarms, duplicates, ambiguous matches, a changed hash, and a run just above and below each mark
 
@@ -46,16 +46,16 @@ Every task also needs: `npm run verify` and `npm run score` pass, the diff is ch
 
 ## Phase 3: Pipeline
 
-- [ ] **9. Statements** (deps: 4, 5, 7, size S)
+- [x] **9. Statements** (deps: 4, 5, 7, size S)
   - Prompt and step that extract one claim per statement with a verbatim quote and source ID. Rejections logged.
   - Verify: fake AI tests, one real run on dev, every kept quote found in its source
-- [ ] **10. Choose record checks** (deps: 6, 9, size S)
+- [x] **10. Choose record checks** (deps: 6, 9, size S)
   - Prompt and step that pick a catalog check with parameters, or "not checkable". Code runs it.
   - Verify: fake AI tests including a check outside the catalog, one real run on dev
-- [ ] **11. Propose gaps** (deps: 8, 10, size S)
+- [x] **11. Propose gaps** (deps: 8, 10, size S)
   - Prompt and step that propose gaps, validated by task 7, then scored
   - Verify: `npm run pipeline -- --set dev` writes a full run to `out/`, and a scored dev result is recorded whatever it is
-- [ ] **12. Interview questions** (deps: 4, 5, size S)
+- [x] **12. Interview questions** (deps: 4, 5, size S)
   - Prompt and step that suggest questions per role from the SOPs and role list only
   - Verify: fake AI test, one real run with questions for every dev role
 

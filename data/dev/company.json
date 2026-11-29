@@ -1,0 +1,11 @@
+{
+  "name": "Quillbarrow Home",
+  "demo": true,
+  "roles": ["Support agent", "Support lead", "Operations manager", "Warehouse associate", "Finance clerk"],
+  "steps": [
+    { "id": "intake", "ownerRole": "Support lead" },
+    { "id": "approval", "ownerRole": "Operations manager" },
+    { "id": "inspection", "ownerRole": null },
+    { "id": "payment", "ownerRole": "Finance clerk" }
+  ]
+}
